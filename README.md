@@ -43,9 +43,7 @@ created = client.virtual_machine.create_virtual_machine(
 vm = client.wait_for_virtual_machine_status(created.virtual_machine.id, OperationStatus.STARTED)
 
 # Give it a DNS name.
-client.dns_record.upsert_dns_record(
-    zone_id, record=DNSRecord(name="web-1", type="A", ttl=300, rdata=[vm.ipv4])
-)
+client.dns_record.upsert_dns_record(zone_id, record=DNSRecord(name="web-1", type="A", ttl=300, rdata=[vm.ipv4]))
 ```
 
 The same with asyncio:
