@@ -2,9 +2,22 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems. Email **partners@noderings.com** with
-a description, steps to reproduce and the SDK version. We acknowledge reports within three
-working days and credit you in the release notes unless you ask us not to.
+Please do not open a public issue for security problems. Report them privately, either:
+
+- on GitHub: **Security → Report a vulnerability** in
+  [noderings/noderings-python](https://github.com/noderings/noderings-python/security/advisories/new), or
+- by email to **partners@noderings.com**,
+
+with a description, steps to reproduce and the SDK version.
+
+What happens next:
+
+1. We acknowledge your report within **3 working days**.
+2. We confirm the problem and tell you our assessment and planned fix within **10 working days**.
+3. We fix it and release a new version, normally within **90 days** of your report, sooner for
+   serious issues. We keep you updated along the way.
+4. We publish a GitHub security advisory with the release and credit you, unless you ask us not
+   to. Please keep the details private until then (coordinated disclosure).
 
 ## Supported versions
 
