@@ -4,6 +4,7 @@
 [![live](https://github.com/noderings/noderings-python/actions/workflows/live.yml/badge.svg)](https://github.com/noderings/noderings-python/actions/workflows/live.yml)
 [![PyPI](https://img.shields.io/pypi/v/noderings)](https://pypi.org/project/noderings/)
 [![Python versions](https://img.shields.io/pypi/pyversions/noderings)](https://pypi.org/project/noderings/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/noderings/noderings-python/badge)](https://scorecard.dev/viewer/?uri=github.com/noderings/noderings-python)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 The official Python SDK for the [NodeRings](https://noderings.com) API. It covers the whole
