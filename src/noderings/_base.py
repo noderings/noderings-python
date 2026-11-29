@@ -53,7 +53,7 @@ class NotGiven:
 
 NOT_GIVEN = NotGiven()
 
-Timeout: TypeAlias = Union[float, httpx.Timeout, None, NotGiven]
+Timeout: TypeAlias = Union[float, httpx.Timeout, NotGiven, None]
 
 
 # ---------------------------------------------------------------- request building
