@@ -159,7 +159,7 @@ The SDK is generated from [`api/openapi.json`](api/openapi.json) by
 [`tools/generate.py`](tools/generate.py). A weekly job fetches the published description and opens
 a pull request when it changed. Releases follow [semantic versioning](https://semver.org); while
 the version is 0.x, a minor release can rename a field when the API itself renames it, and
-[CHANGELOG.md](CHANGELOG.md) says so.
+[CHANGELOG.md](CHANGELOG.md) says so. [RELEASING.md](RELEASING.md) describes how a release is published.
 
 Not included: the payment-provider webhook endpoint (it receives calls, it does not make them)
 and NodeRings staff-only enforcement endpoints.
