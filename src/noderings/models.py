@@ -20,6 +20,7 @@ from ._types import Base64Bytes, Int64, Model, OpenEnum
 __all__ = [
     "AddAddonToSubscriptionBody",
     "AddAddonToSubscriptionResponse",
+    "AddDomainHoldBody",
     "AddInternalCommentBody",
     "AddInternalCommentResponse",
     "AddReplyToTicketBody",
@@ -36,10 +37,13 @@ __all__ = [
     "AddonStatus",
     "AddonSubscription",
     "AddonType",
+    "AdminDomainOrder",
+    "AdminRegisteredDomain",
     "Agent",
     "AgentGatewayRegion",
     "AggregationType",
     "AllocationStrategy",
+    "ApproveOutgoingTransferBody",
     "ArchiveFilesBody",
     "ArchiveFilesResponse",
     "AssetCategory",
@@ -66,9 +70,11 @@ __all__ = [
     "BillingType",
     "BlockOrganizationPurchasesBody",
     "BlockProviderCustomerPurchasesBody",
+    "BlogSubscriptionStatus",
     "CPUType",
     "CalculatePlanPricingRequest",
     "CalculatePlanPricingResponse",
+    "CancelDomainOrderBody",
     "CancelRenewalRequest",
     "CancelResponse",
     "CaseType",
@@ -82,6 +88,12 @@ __all__ = [
     "CheckDNSGeoRecordResponse",
     "CheckDNSSECDSBody",
     "CheckDNSZoneDelegationBody",
+    "CheckDomainsRequest",
+    "CheckDomainsResponse",
+    "CheckTransferRequest",
+    "CheckTransferResponse",
+    "CheckoutDomainOrderBody",
+    "CheckoutDomainOrderResponse",
     "City",
     "CityCountry",
     "ClearAllPrefixReservedIPsBody",
@@ -103,16 +115,27 @@ __all__ = [
     "ComponentVersion",
     "ComputeCategory",
     "ComputeType",
+    "ConfirmBlogSubscriptionRequest",
+    "ConfirmBlogSubscriptionResponse",
+    "ConfirmDomainOrderBody",
+    "ConfirmRegistrantChangeBody",
+    "ConfirmRegistrantChangeResponse",
     "ConfirmTicketAttachmentUploadRequest",
     "ConnectAccount",
     "ConnectTaxAddress",
     "ConnectTaxRegistration",
     "ConnectTaxSettingsDetails",
+    "ContactFieldError",
+    "ContactFieldOption",
+    "ContactFieldSpec",
+    "ContactFieldType",
+    "ContactRequirements",
     "ConversationInfo",
     "ConvertCurrencyRequest",
     "ConvertCurrencyResponse",
     "CopyFileBody",
     "Country",
+    "CountryContactRules",
     "Coupon",
     "CouponApplicationStatus",
     "CouponCode",
@@ -145,6 +168,8 @@ __all__ = [
     "CreateDNSZoneRequest",
     "CreateDNSZoneResponse",
     "CreateDatabaseBody",
+    "CreateDomainContactRequest",
+    "CreateDomainOrderRequest",
     "CreateDomainRequest",
     "CreateEnvironmentVariableRequest",
     "CreateEnvironmentVariableResponse",
@@ -207,6 +232,7 @@ __all__ = [
     "DNSSECInfo",
     "DNSSECMode",
     "DNSZone",
+    "DNSZoneDelegationIssue",
     "DNSZoneState",
     "DashboardAssetSalesDayBucket",
     "DashboardBillingCommercialHealth",
@@ -234,6 +260,8 @@ __all__ = [
     "DeleteFilesBody",
     "DeletePlatformVirtualMachineBody",
     "DeleteProviderReviewReplyResponse",
+    "DeleteRegisteredDomainBody",
+    "DeleteRegisteredDomainResponse",
     "DeleteRoadmapFeatureRequestCommentResponse",
     "DetachVMFirewallBody",
     "DisableAdditionalIPBody",
@@ -244,6 +272,45 @@ __all__ = [
     "DistroCatalogEntry",
     "DockerImageChoice",
     "Domain",
+    "DomainAvailability",
+    "DomainContact",
+    "DomainContactInput",
+    "DomainContactKind",
+    "DomainDNSSEC",
+    "DomainDNSSECMode",
+    "DomainDNSSECStatus",
+    "DomainDSRecord",
+    "DomainDnskeyRecord",
+    "DomainEvent",
+    "DomainEventActorType",
+    "DomainEventKind",
+    "DomainGlueHostState",
+    "DomainGlueRecord",
+    "DomainHold",
+    "DomainInvoice",
+    "DomainInvoiceSource",
+    "DomainNsMode",
+    "DomainOperation",
+    "DomainOrder",
+    "DomainOrderItem",
+    "DomainOrderItemInput",
+    "DomainOrderItemKind",
+    "DomainOrderItemStage",
+    "DomainOrderItemState",
+    "DomainOrderItemUpdate",
+    "DomainOrderQuote",
+    "DomainOrderQuoteLine",
+    "DomainOrderState",
+    "DomainRenewalInfo",
+    "DomainSearchResult",
+    "DomainStarterRecord",
+    "DomainTaxLine",
+    "DomainTransferIn",
+    "DomainTransferInState",
+    "DomainTransferOut",
+    "DomainTransferOutState",
+    "DomainVerification",
+    "DomainVerificationStatus",
     "DownloadFileResponse",
     "DownloadTicketAttachmentResponse",
     "DuplicateGameServerTemplateBody",
@@ -314,6 +381,7 @@ __all__ = [
     "GetCloudInitTemplateResponse",
     "GetConnectAccountResponse",
     "GetConnectTaxSettingsResponse",
+    "GetContactSchemaResponse",
     "GetConversationHistoryResponse",
     "GetCouponReportResponse",
     "GetCreditBalanceResponse",
@@ -322,6 +390,8 @@ __all__ = [
     "GetDashboardBillingSalesResponse",
     "GetDashboardCustomerAcquisitionTimeseriesResponse",
     "GetDashboardSummaryResponse",
+    "GetDomainAuthCodeBody",
+    "GetDomainAuthCodeResponse",
     "GetDomainResponse",
     "GetEnvironmentVariableResponse",
     "GetExchangeRateResponse",
@@ -354,8 +424,10 @@ __all__ = [
     "GetProviderResponse",
     "GetProviderRevenueResponse",
     "GetProviderTicketNotificationPolicyResponse",
+    "GetPublicPlatformStatsResponse",
     "GetPublicStorefrontResponse",
     "GetRefundResponse",
+    "GetRegistrarBalanceResponse",
     "GetRoadmapFeatureRequestResponse",
     "GetRoadmapStatsResponse",
     "GetSMTPOutboundProviderPolicyResponse",
@@ -366,6 +438,7 @@ __all__ = [
     "GetSubscriptionCouponResponse",
     "GetSubscriptionStatusResponse",
     "GetTicketResponse",
+    "GetTldRequirementsResponse",
     "GetUsageRecordResponse",
     "GetUsageReportResponse",
     "GetUserResponse",
@@ -398,6 +471,8 @@ __all__ = [
     "ListAddonSubscriptionsResponse",
     "ListAddonsResponse",
     "ListAgentsResponse",
+    "ListAllDomainOrdersResponse",
+    "ListAllDomainsResponse",
     "ListAllocationsResponse",
     "ListAssignableNodesForPlanResponse",
     "ListAvailableAddonsResponse",
@@ -430,6 +505,11 @@ __all__ = [
     "ListDatabasesResponse",
     "ListDatacentersResponse",
     "ListDistrosResponse",
+    "ListDomainContactsResponse",
+    "ListDomainEventsResponse",
+    "ListDomainGlueRecordsResponse",
+    "ListDomainInvoicesResponse",
+    "ListDomainOrdersResponse",
     "ListEffectivePermissionsResponse",
     "ListEligibleNodesForPlanResponse",
     "ListEnvironmentVariablesResponse",
@@ -480,6 +560,7 @@ __all__ = [
     "ListPublicStorefrontsResponse",
     "ListRefundsResponse",
     "ListRegionsResponse",
+    "ListRegisteredDomainsResponse",
     "ListRoadmapFeatureRequestCommentsResponse",
     "ListRoadmapFeatureRequestsResponse",
     "ListRoadmapProductCategoriesResponse",
@@ -495,6 +576,8 @@ __all__ = [
     "ListTicketAttachmentsResponse",
     "ListTicketTemplatesResponse",
     "ListTicketsResponse",
+    "ListTldOfferingsResponse",
+    "ListTldPricesResponse",
     "ListUsageRecordsResponse",
     "ListUsersResponse",
     "ListVMTagsResponse",
@@ -517,6 +600,7 @@ __all__ = [
     "MetricType",
     "MetricsWriteCredential",
     "MoneyAmount",
+    "MoveDomainToOrganizationBody",
     "MoveFirewallRuleBody",
     "MyStorefront",
     "Network",
@@ -579,6 +663,7 @@ __all__ = [
     "PreviewCouponResponse",
     "PreviewMyStorefrontResponse",
     "PreviewNotificationTemplateResponse",
+    "PriceDomainOrderBody",
     "PricingCalculationConfig",
     "PricingLineItem",
     "PricingModel",
@@ -610,11 +695,14 @@ __all__ = [
     "ProviderStripePaymentMethodDetails",
     "ProviderStripeTransaction",
     "ProviderTicketNotificationPolicy",
+    "PublicProductCount",
     "PublicStorefront",
     "PublicStorefrontCard",
     "PurchaseCreditsRequest",
     "PurchaseCreditsResponse",
     "ReadFileResponse",
+    "ReauthenticateUserRequest",
+    "ReauthenticateUserResponse",
     "RecordUsageRequest",
     "RecordUsageResponse",
     "RedeemCouponBody",
@@ -628,26 +716,39 @@ __all__ = [
     "Region",
     "RegionLocation",
     "RegisterUserRequest",
+    "RegisteredDomain",
+    "RegisteredDomainState",
+    "RegistrantChange",
+    "RegistrantChangeState",
     "ReinstallGameServerBody",
     "ReinstallStatus",
     "ReinstallVirtualMachineBody",
     "RemoveAddonResponse",
+    "RemoveDomainHoldBody",
     "RemovePaymentMethodResponse",
     "RenameFileBody",
     "RenameGameServerBody",
+    "RenewDomainBody",
     "ReplaceRoleForGroupRequest",
     "ReplaceRoleForServiceAccountRequest",
     "ReplaceRoleForUserRequest",
+    "ResendRegistrantVerificationBody",
+    "ResendRegistrantVerificationResponse",
     "ResendVerificationEmailRequest",
     "ReserveAllPrefixIPsBody",
+    "ResetDomainAuthCodeBody",
     "ResetPasswordRequest",
     "ResourceInstanceInput",
     "RestartProviderCustomerVirtualMachineBody",
     "RestartVirtualMachineBody",
+    "RestoreDomainBody",
     "RestoreSnapshotBody",
     "RestoreStatus",
+    "RetryDomainTransferBody",
     "RetryPaymentRequest",
     "RetryPaymentResponse",
+    "RetryRegistrarOperationRequest",
+    "ReviewDomainOrderBody",
     "RevokeCouponBody",
     "RevokeCouponResponse",
     "RevokeMetricsWriteCredentialBody",
@@ -668,6 +769,8 @@ __all__ = [
     "SMTPOutboundVMAction",
     "SSHKey",
     "ScanDNSZoneRecordsResponse",
+    "SearchDomainsRequest",
+    "SearchDomainsResponse",
     "SearchMarketplaceRequest",
     "SearchMarketplaceResponse",
     "SearchTicketsRequest",
@@ -678,13 +781,21 @@ __all__ = [
     "ServiceStatus",
     "ServingStatus",
     "SessionInfo",
+    "SetClientHoldBody",
     "SetDefaultPaymentMethodBody",
     "SetDefaultPaymentMethodResponse",
+    "SetDomainAutoRenewBody",
+    "SetDomainDNSSECBody",
+    "SetDomainNameserversBody",
+    "SetDomainPrivacyBody",
+    "SetDomainPrivacyResponse",
+    "SetDomainTransferLockBody",
     "SetGameNestOrderingRequest",
     "SetPasswordRequest",
     "SetPrimaryAllocationBody",
     "SetTicketPriorityBody",
     "SetTicketStatusBody",
+    "SetTldOfferingBody",
     "Snapshot",
     "SnapshotOperationStatus",
     "SnapshotStatus",
@@ -706,12 +817,17 @@ __all__ = [
     "SubmitRoadmapFeatureRequestRequest",
     "SubmitRoadmapFeatureRequestResponse",
     "SubscribeResponse",
+    "SubscribeToBlogRequest",
+    "SubscribeToBlogResponse",
     "Subscription",
     "SubscriptionCoupon",
     "SubscriptionStatus",
     "SuccessResponse",
     "SuspendPlatformVirtualMachineBody",
     "SuspendProviderCustomerVirtualMachineBody",
+    "SyncDomainBody",
+    "SyncTldCatalogRequest",
+    "SyncTldCatalogResponse",
     "Ticket",
     "TicketAttachment",
     "TicketInternalComment",
@@ -724,8 +840,14 @@ __all__ = [
     "TicketTemplateVariableDefinition",
     "TierMode",
     "Timestamps",
+    "TldCategory",
+    "TldEligibility",
+    "TldOffering",
+    "TldPrice",
+    "TldRiskTier",
     "TokenRequest",
     "TokenResponse",
+    "TransferCheckResult",
     "UnassignAgentBody",
     "UnbanOrganizationBody",
     "UnbanUserBody",
@@ -735,6 +857,8 @@ __all__ = [
     "UnblockProviderCustomerVirtualMachineBody",
     "UndoCancelAddonBody",
     "UndoCancelRenewalRequest",
+    "UnsubscribeFromBlogRequest",
+    "UnsubscribeFromBlogResponse",
     "UpdateAddonBody",
     "UpdateAgentBody",
     "UpdateAgentResponse",
@@ -749,6 +873,11 @@ __all__ = [
     "UpdateCouponBody",
     "UpdateCouponCodeBody",
     "UpdateDockerImageBody",
+    "UpdateDomainContactBody",
+    "UpdateDomainContactResponse",
+    "UpdateDomainContactsBody",
+    "UpdateDomainContactsResponse",
+    "UpdateDomainOrderBody",
     "UpdateEnvironmentVariableBody",
     "UpdateFirewallAddressGroupBody",
     "UpdateFirewallRuleBody",
@@ -800,6 +929,7 @@ __all__ = [
     "UploadTicketAttachmentContentRequest",
     "UpsertDNSGeoRecordBody",
     "UpsertDNSRecordBody",
+    "UpsertDomainGlueRecordBody",
     "UpsertHookScriptRequest",
     "UsageAggregate",
     "UsageRecord",
@@ -808,6 +938,8 @@ __all__ = [
     "UserDetails",
     "UserSummary",
     "VMTemplate",
+    "ValidateDomainContactRequest",
+    "ValidateDomainContactResponse",
     "ValidateNodeTopologyRequest",
     "ValidateNodeTopologyResponse",
     "ValidateNodeTopologyWarning",
@@ -1032,6 +1164,93 @@ class EnableDNSSECBody(Model):
     """The API's DnssecServiceEnableDnssecBody object."""
 
     pass
+
+
+class UpdateDomainContactBody(Model):
+    """The API's DomainContactServiceUpdateDomainContactBody object."""
+
+    contact: DomainContactInput | None = Field(None)
+    """Writable contact fields. ASCII only in v1; the server normalizes and validates."""
+    tlds: list[str] = Field(default_factory=list)
+
+
+class CancelDomainOrderBody(Model):
+    """The API's DomainOrderServiceCancelDomainOrderBody object."""
+
+    reason: str = Field("")
+
+
+class CheckoutDomainOrderBody(Model):
+    """
+    CheckoutDomainOrder errors carry a google.rpc.ErrorInfo detail (Domain is
+    the API error domain) with a stable reason the frontend maps:
+      CARD_DECLINED (FailedPrecondition): the card was declined; try another card (new attempt).
+      QUOTE_EXPIRED (FailedPrecondition): re-price the order (PriceDomainOrder) and try again.
+      PRICE_CHANGED (FailedPrecondition): a live price changed; re-price and review.
+      NAME_UNAVAILABLE (FailedPrecondition): an item is no longer available; metadata "domain" names it.
+      BILLING_ADDRESS_REQUIRED (FailedPrecondition): save a billing address first.
+      EVIDENCE_CONFIRMATION_REQUIRED (FailedPrecondition): billing country matches neither card
+        nor IP; resend with confirm_billing_country and evidence_country.
+      IN_REVIEW: not an error; the response state is IN_REVIEW (manual review, card authorized).
+      REQUIRES_PORTAL_VERIFICATION (FailedPrecondition): 3-D Secure needed but the caller is
+        non-interactive (API token, CLI, Terraform, MCP); metadata "portal_url" is the link.
+    Other FailedPrecondition reasons: TERMS_NOT_ACCEPTED, MIT_CONSENT_REQUIRED,
+    CONTACT_REQUIRED, PURCHASE_BLOCKED, EMAIL_NOT_VERIFIED, REGISTRAR_UNAVAILABLE;
+    ResourceExhausted: ORDER_LIMIT.
+    """
+
+    accept_terms_version: str = Field("", alias="acceptTermsVersion")
+    """Must equal the current terms version (no implicit acceptance)."""
+    confirm_billing_country: bool = Field(False, alias="confirmBillingCountry")
+    """Customer confirmed a billing country that matches neither card nor IP."""
+    evidence_country: str = Field("", alias="evidenceCountry")
+    """Second proof of country when confirm_billing_country is set (ISO 3166-1 alpha-2)."""
+    idempotency_key: str = Field("", alias="idempotencyKey")
+    mit_consent: bool = Field(False, alias="mitConsent")
+    """Consent to merchant-initiated renewal charges."""
+    payment_method_id: str = Field("", alias="paymentMethodId")
+    """Card to charge. Domains are card-only: account credit and coupons never apply."""
+
+
+class ConfirmDomainOrderBody(Model):
+    """The API's DomainOrderServiceConfirmDomainOrderBody object."""
+
+    payment_intent_id: str = Field("", alias="paymentIntentId")
+
+
+class PriceDomainOrderBody(Model):
+    """The API's DomainOrderServicePriceDomainOrderBody object."""
+
+    confirm_billing_country: bool = Field(False, alias="confirmBillingCountry")
+    """
+    Customer confirmed a billing country that matches neither card nor IP (send when the quote had
+    billing_country_confirmation_required).
+    """
+    evidence_country: str = Field("", alias="evidenceCountry")
+    """
+    Second proof of country with confirm_billing_country (ISO 3166-1 alpha-2, e.g. the phone
+    number's country). Must equal the billing country.
+    """
+    payment_method_id: str = Field("", alias="paymentMethodId")
+    """Card to quote with (its country is tax location evidence). Empty = default card."""
+
+
+class UpdateDomainOrderBody(Model):
+    """The API's DomainOrderServiceUpdateDomainOrderBody object."""
+
+    add_items: list[DomainOrderItemInput] = Field(default_factory=list, alias="addItems")
+    """Items to add."""
+    contact_id: str = Field("", alias="contactId")
+    """Registrant contact for every item."""
+    item_updates: list[DomainOrderItemUpdate] = Field(default_factory=list, alias="itemUpdates")
+    """Changes to existing items."""
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+    remove_item_ids: list[str] = Field(default_factory=list, alias="removeItemIds")
 
 
 class BanOrganizationBody(Model):
@@ -1633,6 +1852,210 @@ class UpdateProviderReviewReplyBody(Model):
     reply_message: str = Field("", alias="replyMessage")
 
 
+class ApproveOutgoingTransferBody(Model):
+    """The API's RegisteredDomainServiceApproveOutgoingTransferBody object."""
+
+    pass
+
+
+class ConfirmRegistrantChangeBody(Model):
+    """The API's RegisteredDomainServiceConfirmRegistrantChangeBody object."""
+
+    approve: bool = Field(False)
+
+
+class DeleteRegisteredDomainBody(Model):
+    """The API's RegisteredDomainServiceDeleteRegisteredDomainBody object."""
+
+    confirm_name: str = Field("", alias="confirmName")
+    """Typed confirmation: must equal name."""
+    confirmation_code: str = Field("", alias="confirmationCode")
+    """Code emailed to the org owners (30 min). Empty = send a code."""
+    reauth_token: str = Field("", alias="reauthToken")
+
+
+class GetDomainAuthCodeBody(Model):
+    """The API's RegisteredDomainServiceGetDomainAuthCodeBody object."""
+
+    reauth_token: str = Field("", alias="reauthToken")
+    """Step-up token from ReauthenticateUser (10 minutes)."""
+
+
+class RenewDomainBody(Model):
+    """The API's RegisteredDomainServiceRenewDomainBody object."""
+
+    idempotency_key: str = Field("", alias="idempotencyKey")
+    years: int = Field(0)
+
+
+class ResendRegistrantVerificationBody(Model):
+    """The API's RegisteredDomainServiceResendRegistrantVerificationBody object."""
+
+    pass
+
+
+class ResetDomainAuthCodeBody(Model):
+    """The API's RegisteredDomainServiceResetDomainAuthCodeBody object."""
+
+    reauth_token: str = Field("", alias="reauthToken")
+
+
+class RestoreDomainBody(Model):
+    """The API's RegisteredDomainServiceRestoreDomainBody object."""
+
+    idempotency_key: str = Field("", alias="idempotencyKey")
+
+
+class RetryDomainTransferBody(Model):
+    """The API's RegisteredDomainServiceRetryDomainTransferBody object."""
+
+    auth_code: str = Field("", alias="authCode")
+
+
+class SetDomainAutoRenewBody(Model):
+    """The API's RegisteredDomainServiceSetDomainAutoRenewBody object."""
+
+    auto_renew: bool = Field(False, alias="autoRenew")
+    mit_consent: bool = Field(False, alias="mitConsent")
+    """Required when turning auto-renew on."""
+    payment_method_id: str = Field("", alias="paymentMethodId")
+    """Card for this domain's renewals (empty = org default card)."""
+    whois_privacy_auto_renew: bool = Field(False, alias="whoisPrivacyAutoRenew")
+
+
+class SetDomainDNSSECBody(Model):
+    """The API's RegisteredDomainServiceSetDomainDnssecBody object."""
+
+    dnskeys: list[DomainDnskeyRecord] = Field(default_factory=list)
+    """CUSTOM mode: DNSKEY records (or ds_records where supported)."""
+    ds_records: list[DomainDSRecord] = Field(default_factory=list, alias="dsRecords")
+    mode: DomainDNSSECMode | None = Field(None)
+    """
+    - DOMAIN_DNSSEC_MODE_MANAGED: NodeRings keys, pushed to the registry automatically. -
+    DOMAIN_DNSSEC_MODE_CUSTOM: Customer-supplied DNSKEY/DS records (custom nameservers).
+    """
+
+
+class SetDomainNameserversBody(Model):
+    """The API's RegisteredDomainServiceSetDomainNameserversBody object."""
+
+    nameservers: list[str] = Field(default_factory=list)
+    """Custom nameservers (2-13) when ns_mode is CUSTOM."""
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+
+
+class SetDomainPrivacyBody(Model):
+    """The API's RegisteredDomainServiceSetDomainPrivacyBody object."""
+
+    enabled: bool = Field(False)
+    idempotency_key: str = Field("", alias="idempotencyKey")
+    """Idempotency key for the privacy order created when enabling needs payment."""
+
+
+class SetDomainTransferLockBody(Model):
+    """The API's RegisteredDomainServiceSetDomainTransferLockBody object."""
+
+    locked: bool = Field(False)
+    reauth_token: str = Field("", alias="reauthToken")
+    """Step-up token from ReauthenticateUser; required to unlock."""
+
+
+class UpdateDomainContactsBody(Model):
+    """The API's RegisteredDomainServiceUpdateDomainContactsBody object."""
+
+    admin_contact_id: str = Field("", alias="adminContactId")
+    reauth_token: str = Field("", alias="reauthToken")
+    """Required for a registrant change."""
+    registrant_contact_id: str = Field("", alias="registrantContactId")
+    skip_transfer_lock: bool = Field(False, alias="skipTransferLock")
+    """ICANN Transfer Policy opt-out of the 60-day lock after a registrant change."""
+    tech_contact_id: str = Field("", alias="techContactId")
+
+
+class UpsertDomainGlueRecordBody(Model):
+    """The API's RegisteredDomainServiceUpsertDomainGlueRecordBody object."""
+
+    ipv4: list[str] = Field(default_factory=list)
+    ipv6: list[str] = Field(default_factory=list)
+
+
+class AddDomainHoldBody(Model):
+    """The API's RegistrarAdminServiceAddDomainHoldBody object."""
+
+    hold: DomainHold | None = Field(None)
+    """Holds sit beside the state; any hold blocks risky mutations."""
+    reason: str = Field("")
+
+
+class MoveDomainToOrganizationBody(Model):
+    """The API's RegistrarAdminServiceMoveDomainToOrganizationBody object."""
+
+    reason: str = Field("")
+    """Reference to both owners' written consent."""
+    target_organization_id: str = Field("", alias="targetOrganizationId")
+
+
+class RemoveDomainHoldBody(Model):
+    """The API's RegistrarAdminServiceRemoveDomainHoldBody object."""
+
+    hold: DomainHold | None = Field(None)
+    """Holds sit beside the state; any hold blocks risky mutations."""
+    reason: str = Field("")
+
+
+class ReviewDomainOrderBody(Model):
+    """The API's RegistrarAdminServiceReviewDomainOrderBody object."""
+
+    approve: bool = Field(False)
+    reason: str = Field("")
+
+
+class SetClientHoldBody(Model):
+    """The API's RegistrarAdminServiceSetClientHoldBody object."""
+
+    enabled: bool = Field(False)
+    reason: str = Field("")
+
+
+class SetTldOfferingBody(Model):
+    """The API's RegistrarAdminServiceSetTldOfferingBody object."""
+
+    blocked: bool = Field(False)
+    blocked_reason: str = Field("", alias="blockedReason")
+    category: TldCategory | None = Field(None)
+    """Grouping for "Show more extensions" in search and the pricing page (§8.2)."""
+    display_order: int = Field(0, alias="displayOrder")
+    eligibility: TldEligibility | None = Field(None)
+    """
+    Who may register under a TLD (§8.2).
+
+    - TLD_ELIGIBILITY_RESIDENTS_ONLY: Registrant must be in one of eligible_countries (or meet the
+    nexus rule in eligibility_note).
+    """
+    eligibility_note: str = Field("", alias="eligibilityNote")
+    eligible_countries: list[str] = Field(default_factory=list, alias="eligibleCountries")
+    """Replaces the list when eligibility is RESIDENTS_ONLY."""
+    enabled: bool = Field(False)
+    featured: bool = Field(False)
+    price_override: dict[str, Any] = Field(default_factory=dict, alias="priceOverride")
+    """Manual sell price / markup override; null clears it."""
+    provider: str = Field("")
+    reason: str = Field("")
+    risk_note: str = Field("", alias="riskNote")
+    risk_tier: TldRiskTier | None = Field(None, alias="riskTier")
+    """- TLD_RISK_TIER_HIGH: Cheap, frequently abused TLD: stricter checks at checkout."""
+
+
+class SyncDomainBody(Model):
+    """The API's RegistrarAdminServiceSyncDomainBody object."""
+
+    pass
+
+
 class CreateRoadmapFeatureRequestCommentBody(Model):
     """The API's RoadmapServiceCreateRoadmapFeatureRequestCommentBody object."""
 
@@ -2108,6 +2531,27 @@ class AddonType(OpenEnum):
     ADDITIONAL_IP = "ADDON_TYPE_ADDITIONAL_IP"
 
 
+class AdminDomainOrder(Model):
+    """The API's v1AdminDomainOrder object."""
+
+    cost_total: str = Field("", alias="costTotal")
+    """Registrar cost of the order (ops only)."""
+    order: DomainOrder | None = Field(None)
+    organization_name: str = Field("", alias="organizationName")
+    risk_reasons: list[str] = Field(default_factory=list, alias="riskReasons")
+    risk_score: int = Field(0, alias="riskScore")
+    tax_evidence: dict[str, Any] = Field(default_factory=dict, alias="taxEvidence")
+
+
+class AdminRegisteredDomain(Model):
+    """The API's v1AdminRegisteredDomain object."""
+
+    domain: RegisteredDomain | None = Field(None)
+    organization_name: str = Field("", alias="organizationName")
+    provider: str = Field("")
+    provider_domain_id: str = Field("", alias="providerDomainId")
+
+
 class Agent(Model):
     """The API's v1Agent object."""
 
@@ -2440,6 +2884,23 @@ class BillingType(OpenEnum):
     PERCENTAGE = "BILLING_TYPE_PERCENTAGE"
 
 
+class BlogSubscriptionStatus(OpenEnum):
+    """
+    State of a blog email subscription.
+
+    - BLOG_SUBSCRIPTION_STATUS_PENDING: Waiting for the reader to click the confirmation link. -
+    BLOG_SUBSCRIPTION_STATUS_VERIFIED: Confirmed. New posts are emailed to this address. -
+    BLOG_SUBSCRIPTION_STATUS_UNSUBSCRIBED: The reader unsubscribed. Nothing is sent.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "BLOG_SUBSCRIPTION_STATUS_UNSPECIFIED"
+    PENDING = "BLOG_SUBSCRIPTION_STATUS_PENDING"
+    VERIFIED = "BLOG_SUBSCRIPTION_STATUS_VERIFIED"
+    UNSUBSCRIBED = "BLOG_SUBSCRIPTION_STATUS_UNSUBSCRIBED"
+
+
 class CPUType(OpenEnum):
     """
     The API's CPUType enum.
@@ -2601,6 +3062,41 @@ class CheckDNSGeoRecordResponse(Model):
     matched_by: str = Field("", alias="matchedBy")
     matched_code: str = Field("", alias="matchedCode")
     rdata: str = Field("")
+
+
+class CheckDomainsRequest(Model):
+    """The API's v1CheckDomainsRequest object."""
+
+    names: list[str] = Field(default_factory=list)
+
+
+class CheckDomainsResponse(Model):
+    """The API's v1CheckDomainsResponse object."""
+
+    results: list[DomainSearchResult] = Field(default_factory=list)
+
+
+class CheckTransferRequest(Model):
+    """The API's v1CheckTransferRequest object."""
+
+    names: list[str] = Field(default_factory=list)
+
+
+class CheckTransferResponse(Model):
+    """The API's v1CheckTransferResponse object."""
+
+    results: list[TransferCheckResult] = Field(default_factory=list)
+
+
+class CheckoutDomainOrderResponse(Model):
+    """The API's v1CheckoutDomainOrderResponse object."""
+
+    client_secret: str = Field("", alias="clientSecret")
+    order: DomainOrder | None = Field(None)
+    payment_intent_id: str = Field("", alias="paymentIntentId")
+    requires_action: bool = Field(False, alias="requiresAction")
+    """Card needs 3-D Secure: run stripe.confirmCardPayment(client_secret), then ConfirmDomainOrder."""
+    state: DomainOrderState | None = Field(None)
 
 
 class City(Model):
@@ -2874,6 +3370,36 @@ class ComputeType(OpenEnum):
     GAME_SERVER = "COMPUTE_TYPE_GAME_SERVER"
 
 
+class ConfirmBlogSubscriptionRequest(Model):
+    """The API's v1ConfirmBlogSubscriptionRequest object."""
+
+    token: str = Field("")
+    """Token from the confirmation email link."""
+
+
+class ConfirmBlogSubscriptionResponse(Model):
+    """The API's v1ConfirmBlogSubscriptionResponse object."""
+
+    masked_email: str = Field("", alias="maskedEmail")
+    """Address with the local part masked, for example "j***@example.com"."""
+    message: str = Field("")
+    status: BlogSubscriptionStatus | None = Field(None)
+    """
+    State of a blog email subscription.
+
+    - BLOG_SUBSCRIPTION_STATUS_PENDING: Waiting for the reader to click the confirmation link. -
+    BLOG_SUBSCRIPTION_STATUS_VERIFIED: Confirmed. New posts are emailed to this address. -
+    BLOG_SUBSCRIPTION_STATUS_UNSUBSCRIBED: The reader unsubscribed. Nothing is sent.
+    """
+
+
+class ConfirmRegistrantChangeResponse(Model):
+    """The API's v1ConfirmRegistrantChangeResponse object."""
+
+    domain_name: str = Field("", alias="domainName")
+    state: RegistrantChangeState | None = Field(None)
+
+
 class ConfirmTicketAttachmentUploadRequest(Model):
     """The API's v1ConfirmTicketAttachmentUploadRequest object."""
 
@@ -2949,6 +3475,81 @@ class ConnectTaxSettingsDetails(Model):
     """active | pending | unknown"""
 
 
+class ContactFieldError(Model):
+    """The API's v1ContactFieldError object."""
+
+    code: str = Field("")
+    field: str = Field("")
+    """Field name (or "<tld>.<field>")."""
+    message: str = Field("")
+
+
+class ContactFieldOption(Model):
+    """The API's v1ContactFieldOption object."""
+
+    label: str = Field("")
+    value: str = Field("")
+
+
+class ContactFieldSpec(Model):
+    """Spec of one contact form field, rendered dynamically by the frontend."""
+
+    description: str = Field("")
+    label: str = Field("")
+    max_length: int = Field(0, alias="maxLength")
+    name: str = Field("")
+    """Key: a DomainContact field name, or "<tld>.<field>" inside extension_data."""
+    options: list[ContactFieldOption] = Field(default_factory=list)
+    pattern: str = Field("")
+    """RE2 pattern the value must match (optional)."""
+    placeholder: str = Field("")
+    required: bool = Field(False)
+    required_when: str = Field("", alias="requiredWhen")
+    """Only required when this condition holds, e.g. "kind=organization" or "country!=ES"."""
+    tld: str = Field("")
+    """TLD the field belongs to (empty for base contact fields)."""
+    type: ContactFieldType | None = Field(None)
+    """
+    Input type of a dynamic contact field.
+
+    - CONTACT_FIELD_TYPE_ACCEPTANCE: Checkbox that must be ticked (e.g. es_annex_acceptance).
+    """
+
+
+class ContactFieldType(OpenEnum):
+    """
+    Input type of a dynamic contact field.
+
+    - CONTACT_FIELD_TYPE_ACCEPTANCE: Checkbox that must be ticked (e.g. es_annex_acceptance).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "CONTACT_FIELD_TYPE_UNSPECIFIED"
+    STRING = "CONTACT_FIELD_TYPE_STRING"
+    SELECT = "CONTACT_FIELD_TYPE_SELECT"
+    BOOLEAN = "CONTACT_FIELD_TYPE_BOOLEAN"
+    DATE = "CONTACT_FIELD_TYPE_DATE"
+    COUNTRY = "CONTACT_FIELD_TYPE_COUNTRY"
+    EMAIL = "CONTACT_FIELD_TYPE_EMAIL"
+    PHONE = "CONTACT_FIELD_TYPE_PHONE"
+    ACCEPTANCE = "CONTACT_FIELD_TYPE_ACCEPTANCE"
+
+
+class ContactRequirements(Model):
+    """The API's v1ContactRequirements object."""
+
+    allowed_countries: list[str] = Field(default_factory=list, alias="allowedCountries")
+    """Registrant country must be one of these (empty = any)."""
+    fields_: list[ContactFieldSpec] = Field(default_factory=list, alias="fields")
+    note: str = Field("")
+    operation: DomainOperation | None = Field(None)
+    """Operation a TLD requirement lookup is for."""
+    organization_required: bool = Field(False, alias="organizationRequired")
+    """Registrant must be an organization."""
+    tld: str = Field("")
+
+
 class ConversationInfo(Model):
     """The API's v1ConversationInfo object."""
 
@@ -2985,6 +3586,20 @@ class Country(Model):
 
     cities: list[City] = Field(default_factory=list)
     name: str = Field("")
+
+
+class CountryContactRules(Model):
+    """The API's v1CountryContactRules object."""
+
+    country: str = Field("")
+    name: str = Field("")
+    phone_country_code: str = Field("", alias="phoneCountryCode")
+    """Calling code, e.g. "+31"."""
+    postal_code_example: str = Field("", alias="postalCodeExample")
+    postal_code_pattern: str = Field("", alias="postalCodePattern")
+    postal_code_required: bool = Field(False, alias="postalCodeRequired")
+    state_required: bool = Field(False, alias="stateRequired")
+    states: list[ContactFieldOption] = Field(default_factory=list)
 
 
 class Coupon(Model):
@@ -3417,6 +4032,31 @@ class CreateDNSZoneResponse(Model):
 
     zone: DNSZone | None = Field(None)
     """DnsZone is a hosted authoritative zone. Vanilla records live in PowerDNS, not Ent."""
+
+
+class CreateDomainContactRequest(Model):
+    """The API's v1CreateDomainContactRequest object."""
+
+    contact: DomainContactInput | None = Field(None)
+    """Writable contact fields. ASCII only in v1; the server normalizes and validates."""
+    tlds: list[str] = Field(default_factory=list)
+    """Validate against the requirements of these TLDs too."""
+
+
+class CreateDomainOrderRequest(Model):
+    """The API's v1CreateDomainOrderRequest object."""
+
+    contact_id: str = Field("", alias="contactId")
+    """Default registrant contact for all items."""
+    idempotency_key: str = Field("", alias="idempotencyKey")
+    """Client-supplied key; repeating it returns the same order."""
+    items: list[DomainOrderItemInput] = Field(default_factory=list)
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
 
 
 class CreateDomainRequest(Model):
@@ -4268,6 +4908,16 @@ class DeleteProviderReviewReplyResponse(Model):
     """Provider UI: list and respond to client reviews (no VM identifiers: anonymous to provider)."""
 
 
+class DeleteRegisteredDomainResponse(Model):
+    """The API's v1DeleteRegisteredDomainResponse object."""
+
+    code_expires_at: datetime | None = Field(None, alias="codeExpiresAt")
+    code_sent: bool = Field(False, alias="codeSent")
+    """A confirmation code was emailed; call again with it."""
+    deleted: bool = Field(False)
+    """Deletion was submitted to the registrar."""
+
+
 class DeleteRoadmapFeatureRequestCommentResponse(Model):
     """The API's v1DeleteRoadmapFeatureRequestCommentResponse object."""
 
@@ -4374,6 +5024,14 @@ class DNSZone(Model):
 
     assigned_nameservers: list[str] = Field(default_factory=list, alias="assignedNameservers")
     """Read-only: set by the API."""
+    delegation_issue: DNSZoneDelegationIssue | None = Field(None, alias="delegationIssue")
+    """
+    Why a zone does not resolve although its parent delegation may be correct.
+
+    - DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH: The parent publishes a DS that matches no key we
+    serve (often left over from the previous DNS host), so validating resolvers answer SERVFAIL.
+    Remove that DS at the registrar, or enable DNSSEC here and replace it.
+    """
     delegation_ok: bool = Field(False, alias="delegationOk")
     """Read-only: set by the API."""
     dnssec_mode: DNSSECMode | None = Field(None, alias="dnssecMode")
@@ -4384,10 +5042,31 @@ class DNSZone(Model):
     name: str = Field("")
     organization_id: str = Field("", alias="organizationId")
     """Read-only: set by the API."""
+    stale_ds_key_tags: list[int] = Field(default_factory=list, alias="staleDsKeyTags")
+    """
+    Key tags of the parent DS records that match no key we serve (DNSSEC_MISMATCH).
+
+    Read-only: set by the API.
+    """
     state: DNSZoneState | None = Field(None)
     timestamps: Timestamps | None = Field(None)
     unicast_nameservers: list[str] = Field(default_factory=list, alias="unicastNameservers")
     """Read-only: set by the API."""
+
+
+class DNSZoneDelegationIssue(OpenEnum):
+    """
+    Why a zone does not resolve although its parent delegation may be correct.
+
+    - DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH: The parent publishes a DS that matches no key we
+    serve (often left over from the previous DNS host), so validating resolvers answer SERVFAIL.
+    Remove that DS at the registrar, or enable DNSSEC here and replace it.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED"
+    DNSSEC_MISMATCH = "DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH"
 
 
 class DNSZoneState(OpenEnum):
@@ -4458,6 +5137,811 @@ class Domain(Model):
     status: Protov1Status | None = Field(None)
     timestamps: Timestamps | None = Field(None)
     verification_type: VerificationType | None = Field(None, alias="verificationType")
+
+
+class DomainAvailability(OpenEnum):
+    """
+    Availability of a name for registration.
+
+    - DOMAIN_AVAILABILITY_AVAILABLE: Can be registered now. - DOMAIN_AVAILABILITY_TAKEN: Registered
+    by someone else (offer transfer if the caller owns it). - DOMAIN_AVAILABILITY_PREMIUM: Premium
+    or early-access name; not sold in v1. - DOMAIN_AVAILABILITY_UNSUPPORTED: TLD not sold by
+    NodeRings. - DOMAIN_AVAILABILITY_RESERVED: Reserved by the registry or by NodeRings. -
+    DOMAIN_AVAILABILITY_INVALID: Not a valid domain name. - DOMAIN_AVAILABILITY_BLOCKED: TLD is
+    blocked or the name failed an abuse check. - DOMAIN_AVAILABILITY_UNKNOWN: Upstream check failed;
+    try again.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_AVAILABILITY_UNSPECIFIED"
+    AVAILABLE = "DOMAIN_AVAILABILITY_AVAILABLE"
+    TAKEN = "DOMAIN_AVAILABILITY_TAKEN"
+    PREMIUM = "DOMAIN_AVAILABILITY_PREMIUM"
+    UNSUPPORTED = "DOMAIN_AVAILABILITY_UNSUPPORTED"
+    RESERVED = "DOMAIN_AVAILABILITY_RESERVED"
+    INVALID = "DOMAIN_AVAILABILITY_INVALID"
+    BLOCKED = "DOMAIN_AVAILABILITY_BLOCKED"
+    UNKNOWN = "DOMAIN_AVAILABILITY_UNKNOWN"
+
+
+class DomainContact(Model):
+    """The API's v1DomainContact object."""
+
+    city: str = Field("")
+    consent_publish: bool = Field(False, alias="consentPublish")
+    country: str = Field("")
+    domain_count: int = Field(0, alias="domainCount")
+    """
+    Number of live domains using this contact (cannot be deleted while > 0).
+
+    Read-only: set by the API.
+    """
+    email: str = Field("")
+    email_verified: bool = Field(False, alias="emailVerified")
+    email_verified_at: datetime | None = Field(None, alias="emailVerifiedAt")
+    extension_data: dict[str, Any] = Field(default_factory=dict, alias="extensionData")
+    fax: str = Field("")
+    first_name: str = Field("", alias="firstName")
+    id: str = Field("")
+    """Read-only: set by the API."""
+    is_default: bool = Field(False, alias="isDefault")
+    kind: DomainContactKind | None = Field(None)
+    label: str = Field("")
+    last_name: str = Field("", alias="lastName")
+    organization: str = Field("")
+    organization_id: str = Field("", alias="organizationId")
+    """Read-only: set by the API."""
+    phone: str = Field("")
+    phone_ext: str = Field("", alias="phoneExt")
+    postal_code: str = Field("", alias="postalCode")
+    state: str = Field("")
+    street: str = Field("")
+    street_2: str = Field("", alias="street2")
+    timestamps: Timestamps | None = Field(None)
+    vat_id: str = Field("", alias="vatId")
+
+
+class DomainContactInput(Model):
+    """Writable contact fields. ASCII only in v1; the server normalizes and validates."""
+
+    city: str = Field("")
+    consent_publish: bool = Field(False, alias="consentPublish")
+    country: str = Field("")
+    """ISO 3166-1 alpha-2."""
+    email: str = Field("")
+    extension_data: dict[str, Any] = Field(default_factory=dict, alias="extensionData")
+    """TLD extension fields keyed by TLD."""
+    fax: str = Field("")
+    first_name: str = Field("", alias="firstName")
+    is_default: bool = Field(False, alias="isDefault")
+    kind: DomainContactKind | None = Field(None)
+    label: str = Field("")
+    last_name: str = Field("", alias="lastName")
+    organization: str = Field("")
+    phone: str = Field("")
+    """E.164 (+31201234567) or national format with country."""
+    phone_ext: str = Field("", alias="phoneExt")
+    postal_code: str = Field("", alias="postalCode")
+    state: str = Field("")
+    street: str = Field("")
+    street_2: str = Field("", alias="street2")
+    vat_id: str = Field("", alias="vatId")
+
+
+class DomainContactKind(OpenEnum):
+    """
+    The API's DomainContactKind enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_CONTACT_KIND_UNSPECIFIED"
+    INDIVIDUAL = "DOMAIN_CONTACT_KIND_INDIVIDUAL"
+    ORGANIZATION = "DOMAIN_CONTACT_KIND_ORGANIZATION"
+
+
+class DomainDnskeyRecord(Model):
+    """The API's v1DomainDnskeyRecord object."""
+
+    algorithm: int = Field(0)
+    flags: int = Field(0)
+    protocol: int = Field(0)
+    public_key: str = Field("", alias="publicKey")
+
+
+class DomainDNSSEC(Model):
+    """The API's v1DomainDnssec object."""
+
+    allowed: bool = Field(False)
+    """TLD supports DNSSEC."""
+    dnskeys: list[DomainDnskeyRecord] = Field(default_factory=list)
+    ds_at_parent: bool = Field(False, alias="dsAtParent")
+    ds_data_supported: bool = Field(False, alias="dsDataSupported")
+    """Registrar accepts DS data (not only DNSKEY) for this TLD."""
+    ds_records: list[DomainDSRecord] = Field(default_factory=list, alias="dsRecords")
+    """DS records derived from the keys (shown for information on NodeRings DNS)."""
+    mode: DomainDNSSECMode | None = Field(None)
+    """
+    - DOMAIN_DNSSEC_MODE_MANAGED: NodeRings keys, pushed to the registry automatically. -
+    DOMAIN_DNSSEC_MODE_CUSTOM: Customer-supplied DNSKEY/DS records (custom nameservers).
+    """
+    safe_to_disable_at: datetime | None = Field(None, alias="safeToDisableAt")
+    """Earliest time signing can stop after keys were removed (parent DS TTL)."""
+    status: DomainDNSSECStatus | None = Field(None)
+    """
+    - DOMAIN_DNSSEC_STATUS_PENDING: Keys sent to the registry; parent DS not seen yet. -
+    DOMAIN_DNSSEC_STATUS_MISMATCH: Parent DS does not match the served keys. -
+    DOMAIN_DNSSEC_STATUS_DISABLING: Keys are being removed at the registry (waiting for the DS TTL).
+    """
+
+
+class DomainDNSSECMode(OpenEnum):
+    """
+    - DOMAIN_DNSSEC_MODE_MANAGED: NodeRings keys, pushed to the registry automatically. -
+    DOMAIN_DNSSEC_MODE_CUSTOM: Customer-supplied DNSKEY/DS records (custom nameservers).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_DNSSEC_MODE_UNSPECIFIED"
+    OFF = "DOMAIN_DNSSEC_MODE_OFF"
+    MANAGED = "DOMAIN_DNSSEC_MODE_MANAGED"
+    CUSTOM = "DOMAIN_DNSSEC_MODE_CUSTOM"
+
+
+class DomainDNSSECStatus(OpenEnum):
+    """
+    - DOMAIN_DNSSEC_STATUS_PENDING: Keys sent to the registry; parent DS not seen yet. -
+    DOMAIN_DNSSEC_STATUS_MISMATCH: Parent DS does not match the served keys. -
+    DOMAIN_DNSSEC_STATUS_DISABLING: Keys are being removed at the registry (waiting for the DS TTL).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_DNSSEC_STATUS_UNSPECIFIED"
+    UNSIGNED = "DOMAIN_DNSSEC_STATUS_UNSIGNED"
+    PENDING = "DOMAIN_DNSSEC_STATUS_PENDING"
+    ACTIVE = "DOMAIN_DNSSEC_STATUS_ACTIVE"
+    MISMATCH = "DOMAIN_DNSSEC_STATUS_MISMATCH"
+    DISABLING = "DOMAIN_DNSSEC_STATUS_DISABLING"
+
+
+class DomainDSRecord(Model):
+    """The API's v1DomainDsRecord object."""
+
+    algorithm: int = Field(0)
+    digest: str = Field("")
+    digest_type: int = Field(0, alias="digestType")
+    key_tag: int = Field(0, alias="keyTag")
+
+
+class DomainEvent(Model):
+    """The API's v1DomainEvent object."""
+
+    actor_id: str = Field("", alias="actorId")
+    actor_name: str = Field("", alias="actorName")
+    """User email / service account name / "NodeRings"."""
+    actor_type: DomainEventActorType | None = Field(None, alias="actorType")
+    create_time: datetime | None = Field(None, alias="createTime")
+    details: dict[str, Any] = Field(default_factory=dict)
+    """Structured details (never secrets)."""
+    id: str = Field("")
+    ip: str = Field("")
+    kind: DomainEventKind | None = Field(None)
+    summary: str = Field("")
+    """Human-readable one-line summary."""
+
+
+class DomainEventActorType(OpenEnum):
+    """
+    The API's DomainEventActorType enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_EVENT_ACTOR_TYPE_UNSPECIFIED"
+    USER = "DOMAIN_EVENT_ACTOR_TYPE_USER"
+    SERVICE_ACCOUNT = "DOMAIN_EVENT_ACTOR_TYPE_SERVICE_ACCOUNT"
+    SYSTEM = "DOMAIN_EVENT_ACTOR_TYPE_SYSTEM"
+    OPS = "DOMAIN_EVENT_ACTOR_TYPE_OPS"
+
+
+class DomainEventKind(OpenEnum):
+    """
+    The API's DomainEventKind enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_EVENT_KIND_UNSPECIFIED"
+    REGISTERED = "DOMAIN_EVENT_KIND_REGISTERED"
+    REGISTRATION_FAILED = "DOMAIN_EVENT_KIND_REGISTRATION_FAILED"
+    RENEWED = "DOMAIN_EVENT_KIND_RENEWED"
+    RENEWAL_FAILED = "DOMAIN_EVENT_KIND_RENEWAL_FAILED"
+    RESTORED = "DOMAIN_EVENT_KIND_RESTORED"
+    EXPIRED = "DOMAIN_EVENT_KIND_EXPIRED"
+    DELETED = "DOMAIN_EVENT_KIND_DELETED"
+    STATE_CHANGED = "DOMAIN_EVENT_KIND_STATE_CHANGED"
+    TRANSFER_IN_STARTED = "DOMAIN_EVENT_KIND_TRANSFER_IN_STARTED"
+    TRANSFER_IN_COMPLETED = "DOMAIN_EVENT_KIND_TRANSFER_IN_COMPLETED"
+    TRANSFER_IN_FAILED = "DOMAIN_EVENT_KIND_TRANSFER_IN_FAILED"
+    NS_CHANGED = "DOMAIN_EVENT_KIND_NS_CHANGED"
+    DNSSEC_CHANGED = "DOMAIN_EVENT_KIND_DNSSEC_CHANGED"
+    GLUE_CHANGED = "DOMAIN_EVENT_KIND_GLUE_CHANGED"
+    CONTACT_CHANGE_REQUESTED = "DOMAIN_EVENT_KIND_CONTACT_CHANGE_REQUESTED"
+    CONTACT_CHANGED = "DOMAIN_EVENT_KIND_CONTACT_CHANGED"
+    LOCK_CHANGED = "DOMAIN_EVENT_KIND_LOCK_CHANGED"
+    PRIVACY_CHANGED = "DOMAIN_EVENT_KIND_PRIVACY_CHANGED"
+    AUTH_CODE_VIEWED = "DOMAIN_EVENT_KIND_AUTH_CODE_VIEWED"
+    AUTH_CODE_RESET = "DOMAIN_EVENT_KIND_AUTH_CODE_RESET"
+    TRANSFER_OUT_REQUESTED = "DOMAIN_EVENT_KIND_TRANSFER_OUT_REQUESTED"
+    TRANSFER_OUT_APPROVED = "DOMAIN_EVENT_KIND_TRANSFER_OUT_APPROVED"
+    TRANSFER_OUT_COMPLETED = "DOMAIN_EVENT_KIND_TRANSFER_OUT_COMPLETED"
+    AUTO_RENEW_CHANGED = "DOMAIN_EVENT_KIND_AUTO_RENEW_CHANGED"
+    HOLD_ADDED = "DOMAIN_EVENT_KIND_HOLD_ADDED"
+    HOLD_REMOVED = "DOMAIN_EVENT_KIND_HOLD_REMOVED"
+    VERIFICATION_SENT = "DOMAIN_EVENT_KIND_VERIFICATION_SENT"
+    VERIFICATION_COMPLETED = "DOMAIN_EVENT_KIND_VERIFICATION_COMPLETED"
+    MOVED = "DOMAIN_EVENT_KIND_MOVED"
+    SYNCED_DRIFT = "DOMAIN_EVENT_KIND_SYNCED_DRIFT"
+
+
+class DomainGlueHostState(OpenEnum):
+    """
+    The API's DomainGlueHostState enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_GLUE_HOST_STATE_UNSPECIFIED"
+    PENDING = "DOMAIN_GLUE_HOST_STATE_PENDING"
+    ACTIVE = "DOMAIN_GLUE_HOST_STATE_ACTIVE"
+    FAILED = "DOMAIN_GLUE_HOST_STATE_FAILED"
+    DELETING = "DOMAIN_GLUE_HOST_STATE_DELETING"
+
+
+class DomainGlueRecord(Model):
+    """The API's v1DomainGlueRecord object."""
+
+    host: str = Field("")
+    """Host name under the domain, e.g. ns1.example.com."""
+    ipv4: list[str] = Field(default_factory=list)
+    ipv6: list[str] = Field(default_factory=list)
+    last_error: str = Field("", alias="lastError")
+    state: DomainGlueHostState | None = Field(None)
+    timestamps: Timestamps | None = Field(None)
+
+
+class DomainHold(OpenEnum):
+    """
+    Holds sit beside the state; any hold blocks risky mutations.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_HOLD_UNSPECIFIED"
+    VERIFICATION = "DOMAIN_HOLD_VERIFICATION"
+    ABUSE = "DOMAIN_HOLD_ABUSE"
+    PAYMENT_DISPUTE = "DOMAIN_HOLD_PAYMENT_DISPUTE"
+    UNPAID = "DOMAIN_HOLD_UNPAID"
+    UDRP = "DOMAIN_HOLD_UDRP"
+    ADMIN = "DOMAIN_HOLD_ADMIN"
+
+
+class DomainInvoice(Model):
+    """A paid invoice that covers the domain. Download/view it with InvoiceService using invoice_id."""
+
+    currency: str = Field("")
+    descriptions: list[str] = Field(default_factory=list)
+    """Lines of this invoice that belong to the domain."""
+    domain_order_id: str = Field("", alias="domainOrderId")
+    domain_renewal_id: str = Field("", alias="domainRenewalId")
+    invoice_id: str = Field("", alias="invoiceId")
+    invoice_number: str = Field("", alias="invoiceNumber")
+    issued_at: datetime | None = Field(None, alias="issuedAt")
+    paid_at: datetime | None = Field(None, alias="paidAt")
+    source: DomainInvoiceSource | None = Field(None)
+    """
+    Source of a domain invoice.
+
+    - DOMAIN_INVOICE_SOURCE_ORDER: Checkout order (registration, transfer, renewal, restore,
+    privacy). - DOMAIN_INVOICE_SOURCE_AUTO_RENEWAL: Automatic renewal (no order).
+    """
+    status: str = Field("")
+    subtotal: str = Field("")
+    """Invoice totals (decimal strings, tax exclusive subtotal)."""
+    tax_amount: str = Field("", alias="taxAmount")
+    total: str = Field("")
+
+
+class DomainInvoiceSource(OpenEnum):
+    """
+    Source of a domain invoice.
+
+    - DOMAIN_INVOICE_SOURCE_ORDER: Checkout order (registration, transfer, renewal, restore,
+    privacy). - DOMAIN_INVOICE_SOURCE_AUTO_RENEWAL: Automatic renewal (no order).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_INVOICE_SOURCE_UNSPECIFIED"
+    ORDER = "DOMAIN_INVOICE_SOURCE_ORDER"
+    AUTO_RENEWAL = "DOMAIN_INVOICE_SOURCE_AUTO_RENEWAL"
+
+
+class DomainNsMode(OpenEnum):
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_NS_MODE_UNSPECIFIED"
+    NODERINGS = "DOMAIN_NS_MODE_NODERINGS"
+    CUSTOM = "DOMAIN_NS_MODE_CUSTOM"
+
+
+class DomainOperation(OpenEnum):
+    """
+    Operation a TLD requirement lookup is for.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_OPERATION_UNSPECIFIED"
+    REGISTER = "DOMAIN_OPERATION_REGISTER"
+    TRANSFER = "DOMAIN_OPERATION_TRANSFER"
+    UPDATE = "DOMAIN_OPERATION_UPDATE"
+
+
+class DomainOrder(Model):
+    """The API's v1DomainOrder object."""
+
+    completed_at: datetime | None = Field(None, alias="completedAt")
+    currency: str = Field("")
+    failure_code: str = Field("", alias="failureCode")
+    failure_message: str = Field("", alias="failureMessage")
+    id: str = Field("")
+    """Read-only: set by the API."""
+    idempotency_key: str = Field("", alias="idempotencyKey")
+    invoice_id: str = Field("", alias="invoiceId")
+    items: list[DomainOrderItem] = Field(default_factory=list)
+    mit_consent: bool = Field(False, alias="mitConsent")
+    organization_id: str = Field("", alias="organizationId")
+    """Read-only: set by the API."""
+    payment_method_id: str = Field("", alias="paymentMethodId")
+    quote_expires_at: datetime | None = Field(None, alias="quoteExpiresAt")
+    state: DomainOrderState | None = Field(None)
+    subtotal: str = Field("")
+    tax_amount: str = Field("", alias="taxAmount")
+    terms_accepted_at: datetime | None = Field(None, alias="termsAcceptedAt")
+    terms_version: str = Field("", alias="termsVersion")
+    """Current terms version the customer must accept at checkout."""
+    timestamps: Timestamps | None = Field(None)
+    total: str = Field("")
+
+
+class DomainOrderItem(Model):
+    """The API's v1DomainOrderItem object."""
+
+    auto_renew: bool = Field(False, alias="autoRenew")
+    availability: DomainAvailability | None = Field(None)
+    """
+    Availability of a name for registration.
+
+    - DOMAIN_AVAILABILITY_AVAILABLE: Can be registered now. - DOMAIN_AVAILABILITY_TAKEN: Registered
+    by someone else (offer transfer if the caller owns it). - DOMAIN_AVAILABILITY_PREMIUM: Premium
+    or early-access name; not sold in v1. - DOMAIN_AVAILABILITY_UNSUPPORTED: TLD not sold by
+    NodeRings. - DOMAIN_AVAILABILITY_RESERVED: Reserved by the registry or by NodeRings. -
+    DOMAIN_AVAILABILITY_INVALID: Not a valid domain name. - DOMAIN_AVAILABILITY_BLOCKED: TLD is
+    blocked or the name failed an abuse check. - DOMAIN_AVAILABILITY_UNKNOWN: Upstream check failed;
+    try again.
+    """
+    contact_id: str = Field("", alias="contactId")
+    currency: str = Field("")
+    dnssec: bool = Field(False)
+    dnssec_allowed: bool = Field(False, alias="dnssecAllowed")
+    dnssec_published: bool = Field(False, alias="dnssecPublished")
+    """DNSSEC keys were sent to the registry with the registration."""
+    domain_name: str = Field("", alias="domainName")
+    extension_data: dict[str, Any] = Field(default_factory=dict, alias="extensionData")
+    failure_code: str = Field("", alias="failureCode")
+    failure_message: str = Field("", alias="failureMessage")
+    """Product copy ("What failed. Next step.")."""
+    has_auth_code: bool = Field(False, alias="hasAuthCode")
+    """An auth code is stored (never returned)."""
+    id: str = Field("")
+    """Read-only: set by the API."""
+    import_nameservers_from_registry: bool = Field(False, alias="importNameserversFromRegistry")
+    kind: DomainOrderItemKind | None = Field(None)
+    """- DOMAIN_ORDER_ITEM_KIND_PRIVACY: WHOIS privacy bought later for an existing domain."""
+    line_total: str = Field("", alias="lineTotal")
+    """sell_price + privacy_price + tax_amount."""
+    max_years: int = Field(0, alias="maxYears")
+    min_years: int = Field(0, alias="minYears")
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+    privacy_allowed: bool = Field(False, alias="privacyAllowed")
+    privacy_price: str = Field("", alias="privacyPrice")
+    """WHOIS privacy add-on for the term (0 when not selected)."""
+    registered_domain_id: str = Field("", alias="registeredDomainId")
+    renewal_price: str = Field("", alias="renewalPrice")
+    """Price of one renewal year after this term."""
+    requires_extension_data: bool = Field(False, alias="requiresExtensionData")
+    sell_price: str = Field("", alias="sellPrice")
+    """Price of the operation for the chosen years."""
+    stage: DomainOrderItemStage | None = Field(None)
+    """
+    Processing progress of one order item (checkout progress page).
+
+    - DOMAIN_ORDER_ITEM_STAGE_PENDING: Waiting for payment or for processing to start. -
+    DOMAIN_ORDER_ITEM_STAGE_REGISTERING: Registry call in flight or the registry is still processing
+    (REQ). - DOMAIN_ORDER_ITEM_STAGE_DNS: Creating the NodeRings DNS zone. -
+    DOMAIN_ORDER_ITEM_STAGE_DNSSEC: Publishing DNSSEC keys at the registry.
+    """
+    starter_records: list[DomainStarterRecord] = Field(default_factory=list, alias="starterRecords")
+    state: DomainOrderItemState | None = Field(None)
+    """- DOMAIN_ORDER_ITEM_STATE_SUBMITTED: Accepted by the registry, still processing (REQ)."""
+    tax_amount: str = Field("", alias="taxAmount")
+    tld: str = Field("")
+    unavailable_reason: str = Field("", alias="unavailableReason")
+    whois_privacy: bool = Field(False, alias="whoisPrivacy")
+    years: int = Field(0)
+    zone_created: bool = Field(False, alias="zoneCreated")
+    """A NodeRings zone was created for this item."""
+
+
+class DomainOrderItemInput(Model):
+    """The API's v1DomainOrderItemInput object."""
+
+    auth_code: str = Field("", alias="authCode")
+    """Transfer auth code (transfer_in only). Encrypted at rest, never returned."""
+    auto_renew: bool = Field(False, alias="autoRenew")
+    contact_id: str = Field("", alias="contactId")
+    """Registrant contact; defaults to the order contact."""
+    dnssec: bool = Field(False)
+    domain_name: str = Field("", alias="domainName")
+    extension_data: dict[str, Any] = Field(default_factory=dict, alias="extensionData")
+    """
+    TLD extension fields, e.g. {"us":{"nexus_category":"C11"}}. Authority: contact-scope fields
+    (FieldScopeContact) live on the DomainContact (contact.extension_data); domain-scope fields live
+    here on the item. Both are accepted here: values set on the item win over the contact for this
+    registration only (the contact is not changed).
+    """
+    import_nameservers_from_registry: bool = Field(False, alias="importNameserversFromRegistry")
+    """Transfer-in: keep the nameservers currently at the registry."""
+    kind: DomainOrderItemKind | None = Field(None)
+    """- DOMAIN_ORDER_ITEM_KIND_PRIVACY: WHOIS privacy bought later for an existing domain."""
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+    starter_records: list[DomainStarterRecord] = Field(default_factory=list, alias="starterRecords")
+    whois_privacy: bool = Field(False, alias="whoisPrivacy")
+    years: int = Field(0)
+
+
+class DomainOrderItemKind(OpenEnum):
+    """
+    - DOMAIN_ORDER_ITEM_KIND_PRIVACY: WHOIS privacy bought later for an existing domain.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_ORDER_ITEM_KIND_UNSPECIFIED"
+    REGISTER = "DOMAIN_ORDER_ITEM_KIND_REGISTER"
+    TRANSFER_IN = "DOMAIN_ORDER_ITEM_KIND_TRANSFER_IN"
+    RENEW = "DOMAIN_ORDER_ITEM_KIND_RENEW"
+    RESTORE = "DOMAIN_ORDER_ITEM_KIND_RESTORE"
+    PRIVACY = "DOMAIN_ORDER_ITEM_KIND_PRIVACY"
+
+
+class DomainOrderItemStage(OpenEnum):
+    """
+    Processing progress of one order item (checkout progress page).
+
+    - DOMAIN_ORDER_ITEM_STAGE_PENDING: Waiting for payment or for processing to start. -
+    DOMAIN_ORDER_ITEM_STAGE_REGISTERING: Registry call in flight or the registry is still processing
+    (REQ). - DOMAIN_ORDER_ITEM_STAGE_DNS: Creating the NodeRings DNS zone. -
+    DOMAIN_ORDER_ITEM_STAGE_DNSSEC: Publishing DNSSEC keys at the registry.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_ORDER_ITEM_STAGE_UNSPECIFIED"
+    PENDING = "DOMAIN_ORDER_ITEM_STAGE_PENDING"
+    REGISTERING = "DOMAIN_ORDER_ITEM_STAGE_REGISTERING"
+    DNS = "DOMAIN_ORDER_ITEM_STAGE_DNS"
+    DNSSEC = "DOMAIN_ORDER_ITEM_STAGE_DNSSEC"
+    DONE = "DOMAIN_ORDER_ITEM_STAGE_DONE"
+    FAILED = "DOMAIN_ORDER_ITEM_STAGE_FAILED"
+
+
+class DomainOrderItemState(OpenEnum):
+    """
+    - DOMAIN_ORDER_ITEM_STATE_SUBMITTED: Accepted by the registry, still processing (REQ).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_ORDER_ITEM_STATE_UNSPECIFIED"
+    PENDING = "DOMAIN_ORDER_ITEM_STATE_PENDING"
+    SUBMITTED = "DOMAIN_ORDER_ITEM_STATE_SUBMITTED"
+    SUCCEEDED = "DOMAIN_ORDER_ITEM_STATE_SUCCEEDED"
+    FAILED = "DOMAIN_ORDER_ITEM_STATE_FAILED"
+    CANCELED = "DOMAIN_ORDER_ITEM_STATE_CANCELED"
+
+
+class DomainOrderItemUpdate(Model):
+    """Partial update of one order item."""
+
+    auth_code: str = Field("", alias="authCode")
+    auto_renew: bool = Field(False, alias="autoRenew")
+    contact_id: str = Field("", alias="contactId")
+    dnssec: bool = Field(False)
+    extension_data: dict[str, Any] = Field(default_factory=dict, alias="extensionData")
+    item_id: str = Field("", alias="itemId")
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+    starter_records: list[DomainStarterRecord] = Field(default_factory=list, alias="starterRecords")
+    whois_privacy: bool = Field(False, alias="whoisPrivacy")
+    years: int = Field(0)
+
+
+class DomainOrderQuote(Model):
+    """The API's v1DomainOrderQuote object."""
+
+    billing_country_confirmation_required: bool = Field(False, alias="billingCountryConfirmationRequired")
+    """Billing country matches neither card nor IP country: ask for confirmation."""
+    currency: str = Field("")
+    lines: list[DomainOrderQuoteLine] = Field(default_factory=list)
+    mit_consent_required: bool = Field(False, alias="mitConsentRequired")
+    """Some item has auto-renew on: MIT consent checkbox required."""
+    mit_consent_text: str = Field("", alias="mitConsentText")
+    order_id: str = Field("", alias="orderId")
+    quote_expires_at: datetime | None = Field(None, alias="quoteExpiresAt")
+    state: DomainOrderState | None = Field(None)
+    subtotal: str = Field("")
+    tax_amount: str = Field("", alias="taxAmount")
+    tax_breakdown: list[DomainTaxLine] = Field(default_factory=list, alias="taxBreakdown")
+    tax_requires_address: bool = Field(False, alias="taxRequiresAddress")
+    """Billing address missing: show the address form (prefilled from the registrant)."""
+    terms_url: str = Field("", alias="termsUrl")
+    """Link to the terms of terms_version (relative to the site, e.g. "/legal/domain-terms")."""
+    terms_version: str = Field("", alias="termsVersion")
+    total: str = Field("")
+
+
+class DomainOrderQuoteLine(Model):
+    """The API's v1DomainOrderQuoteLine object."""
+
+    available: bool = Field(False)
+    description: str = Field("")
+    domain_name: str = Field("", alias="domainName")
+    item_id: str = Field("", alias="itemId")
+    kind: DomainOrderItemKind | None = Field(None)
+    """- DOMAIN_ORDER_ITEM_KIND_PRIVACY: WHOIS privacy bought later for an existing domain."""
+    price_changed: bool = Field(False, alias="priceChanged")
+    """The price changed since the cart or the last quote."""
+    privacy_price: str = Field("", alias="privacyPrice")
+    renewal_price: str = Field("", alias="renewalPrice")
+    sell_price: str = Field("", alias="sellPrice")
+    subtotal: str = Field("")
+    tax_amount: str = Field("", alias="taxAmount")
+    total: str = Field("")
+    unavailable_reason: str = Field("", alias="unavailableReason")
+    years: int = Field(0)
+
+
+class DomainOrderState(OpenEnum):
+    """
+    The API's DomainOrderState enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_ORDER_STATE_UNSPECIFIED"
+    DRAFT = "DOMAIN_ORDER_STATE_DRAFT"
+    QUOTED = "DOMAIN_ORDER_STATE_QUOTED"
+    AWAITING_PAYMENT = "DOMAIN_ORDER_STATE_AWAITING_PAYMENT"
+    AUTHORIZED = "DOMAIN_ORDER_STATE_AUTHORIZED"
+    IN_REVIEW = "DOMAIN_ORDER_STATE_IN_REVIEW"
+    PROCESSING = "DOMAIN_ORDER_STATE_PROCESSING"
+    COMPLETED = "DOMAIN_ORDER_STATE_COMPLETED"
+    PARTIALLY_COMPLETED = "DOMAIN_ORDER_STATE_PARTIALLY_COMPLETED"
+    FAILED = "DOMAIN_ORDER_STATE_FAILED"
+    CANCELED = "DOMAIN_ORDER_STATE_CANCELED"
+    EXPIRED = "DOMAIN_ORDER_STATE_EXPIRED"
+
+
+class DomainRenewalInfo(Model):
+    """The API's v1DomainRenewalInfo object."""
+
+    currency: str = Field("")
+    max_extend_years: int = Field(0, alias="maxExtendYears")
+    """Maximum extra years that can be added now (10-year cap)."""
+    next_attempt_at: datetime | None = Field(None, alias="nextAttemptAt")
+    """Next automatic renewal attempt (T-25 days before renew_by), if auto-renew is on."""
+    privacy_price: str = Field("", alias="privacyPrice")
+    """Privacy add-on renewal per year (0 when off)."""
+    renewal_price: str = Field("", alias="renewalPrice")
+    """Price of one renewal year."""
+    restore_price: str = Field("", alias="restorePrice")
+    """Restore price (shown in redemption)."""
+
+
+class DomainSearchResult(Model):
+    """One row of a search or check result."""
+
+    availability: DomainAvailability | None = Field(None)
+    """
+    Availability of a name for registration.
+
+    - DOMAIN_AVAILABILITY_AVAILABLE: Can be registered now. - DOMAIN_AVAILABILITY_TAKEN: Registered
+    by someone else (offer transfer if the caller owns it). - DOMAIN_AVAILABILITY_PREMIUM: Premium
+    or early-access name; not sold in v1. - DOMAIN_AVAILABILITY_UNSUPPORTED: TLD not sold by
+    NodeRings. - DOMAIN_AVAILABILITY_RESERVED: Reserved by the registry or by NodeRings. -
+    DOMAIN_AVAILABILITY_INVALID: Not a valid domain name. - DOMAIN_AVAILABILITY_BLOCKED: TLD is
+    blocked or the name failed an abuse check. - DOMAIN_AVAILABILITY_UNKNOWN: Upstream check failed;
+    try again.
+    """
+    category: TldCategory | None = Field(None)
+    """Grouping for "Show more extensions" in search and the pricing page (§8.2)."""
+    currency: str = Field("")
+    dnssec_allowed: bool = Field(False, alias="dnssecAllowed")
+    eligibility: TldEligibility | None = Field(None)
+    """
+    Who may register under a TLD (§8.2).
+
+    - TLD_ELIGIBILITY_RESIDENTS_ONLY: Registrant must be in one of eligible_countries (or meet the
+    nexus rule in eligibility_note).
+    """
+    eligibility_note: str = Field("", alias="eligibilityNote")
+    eligible_countries: list[str] = Field(default_factory=list, alias="eligibleCountries")
+    """ISO 3166-1 alpha-2 countries allowed when eligibility is RESIDENTS_ONLY."""
+    exact_match: bool = Field(False, alias="exactMatch")
+    """The exact name the customer typed."""
+    featured: bool = Field(False)
+    """Same label on a featured TLD."""
+    first_year_price: str = Field("", alias="firstYearPrice")
+    """First-year registration price."""
+    is_promotion: bool = Field(False, alias="isPromotion")
+    """first_year_price is an upstream promotion."""
+    max_years: int = Field(0, alias="maxYears")
+    min_years: int = Field(0, alias="minYears")
+    name: str = Field("")
+    owned_by_caller: bool = Field(False, alias="ownedByCaller")
+    """The caller's organization already holds this domain (signed-in callers only)."""
+    price_gap_warning: bool = Field(False, alias="priceGapWarning")
+    """Renewal is much more expensive than the first year: show a warning chip."""
+    privacy_allowed: bool = Field(False, alias="privacyAllowed")
+    privacy_price: str = Field("", alias="privacyPrice")
+    """WHOIS privacy add-on per year; empty when privacy_allowed is false."""
+    reason: str = Field("")
+    """Product copy for non-available rows (e.g. "Premium — not available yet")."""
+    renewal_price: str = Field("", alias="renewalPrice")
+    """Price of each renewal year."""
+    requires_extension_data: bool = Field(False, alias="requiresExtensionData")
+    """Extra contact data is required for this TLD (GetTldRequirements)."""
+    risk_note: str = Field("", alias="riskNote")
+    risk_tier: TldRiskTier | None = Field(None, alias="riskTier")
+    """- TLD_RISK_TIER_HIGH: Cheap, frequently abused TLD: stricter checks at checkout."""
+    suggestion: bool = Field(False)
+    """Registrar suggestion."""
+    tld: str = Field("")
+    transfer_price: str = Field("", alias="transferPrice")
+
+
+class DomainStarterRecord(Model):
+    """Optional starter record for a new NodeRings zone (@ or www to a server)."""
+
+    name: str = Field("")
+    """"@" or "www"."""
+    type: str = Field("")
+    """A or AAAA."""
+    value: str = Field("")
+    virtual_machine_id: str = Field("", alias="virtualMachineId")
+    """Resolve the address from this VM instead of value."""
+
+
+class DomainTaxLine(Model):
+    """The API's v1DomainTaxLine object."""
+
+    amount: str = Field("")
+    jurisdiction: str = Field("")
+    rate_percent: str = Field("", alias="ratePercent")
+    reverse_charge: bool = Field(False, alias="reverseCharge")
+    tax_type: str = Field("", alias="taxType")
+    """vat, gst, sales_tax, ..."""
+    taxability_reason: str = Field("", alias="taxabilityReason")
+
+
+class DomainTransferIn(Model):
+    """The API's v1DomainTransferIn object."""
+
+    failure_reason: str = Field("", alias="failureReason")
+    order_id: str = Field("", alias="orderId")
+    order_item_id: str = Field("", alias="orderItemId")
+    started_at: datetime | None = Field(None, alias="startedAt")
+    state: DomainTransferInState | None = Field(None)
+    """
+    - DOMAIN_TRANSFER_IN_STATE_AUTH_CODE_REJECTED: Registry rejected the auth code; enter it again
+    on the order item.
+    """
+
+
+class DomainTransferInState(OpenEnum):
+    """
+    - DOMAIN_TRANSFER_IN_STATE_AUTH_CODE_REJECTED: Registry rejected the auth code; enter it again
+    on the order item.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_TRANSFER_IN_STATE_UNSPECIFIED"
+    NONE = "DOMAIN_TRANSFER_IN_STATE_NONE"
+    PENDING = "DOMAIN_TRANSFER_IN_STATE_PENDING"
+    AUTH_CODE_REJECTED = "DOMAIN_TRANSFER_IN_STATE_AUTH_CODE_REJECTED"
+    COMPLETED = "DOMAIN_TRANSFER_IN_STATE_COMPLETED"
+    FAILED = "DOMAIN_TRANSFER_IN_STATE_FAILED"
+
+
+class DomainTransferOut(Model):
+    """The API's v1DomainTransferOut object."""
+
+    completes_at: datetime | None = Field(None, alias="completesAt")
+    gaining_registrar: str = Field("", alias="gainingRegistrar")
+    state: DomainTransferOutState | None = Field(None)
+
+
+class DomainTransferOutState(OpenEnum):
+    """
+    The API's DomainTransferOutState enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_TRANSFER_OUT_STATE_UNSPECIFIED"
+    NONE = "DOMAIN_TRANSFER_OUT_STATE_NONE"
+    PENDING = "DOMAIN_TRANSFER_OUT_STATE_PENDING"
+    APPROVED = "DOMAIN_TRANSFER_OUT_STATE_APPROVED"
+    COMPLETED = "DOMAIN_TRANSFER_OUT_STATE_COMPLETED"
+    REJECTED = "DOMAIN_TRANSFER_OUT_STATE_REJECTED"
+
+
+class DomainVerification(Model):
+    """The API's v1DomainVerification object."""
+
+    deadline: datetime | None = Field(None)
+    """Domain is suspended if not verified by then."""
+    email: str = Field("")
+    last_sent_at: datetime | None = Field(None, alias="lastSentAt")
+    status: DomainVerificationStatus | None = Field(None)
+
+
+class DomainVerificationStatus(OpenEnum):
+    """
+    The API's DomainVerificationStatus enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "DOMAIN_VERIFICATION_STATUS_UNSPECIFIED"
+    VERIFIED = "DOMAIN_VERIFICATION_STATUS_VERIFIED"
+    PENDING = "DOMAIN_VERIFICATION_STATUS_PENDING"
+    FAILED = "DOMAIN_VERIFICATION_STATUS_FAILED"
 
 
 class DownloadFileResponse(Model):
@@ -5219,6 +6703,17 @@ class GetConnectTaxSettingsResponse(Model):
     settings: ConnectTaxSettingsDetails | None = Field(None)
 
 
+class GetContactSchemaResponse(Model):
+    """The API's v1GetContactSchemaResponse object."""
+
+    countries: list[CountryContactRules] = Field(default_factory=list)
+    fields_: list[ContactFieldSpec] = Field(default_factory=list, alias="fields")
+    """Base contact fields."""
+    tld_requirements: list[ContactRequirements] = Field(default_factory=list, alias="tldRequirements")
+    version: int = Field(0)
+    """Rule-set version (DomainContact.validation_version)."""
+
+
 class GetConversationHistoryResponse(Model):
     """The API's v1GetConversationHistoryResponse object."""
 
@@ -5309,6 +6804,14 @@ class GetDNSZoneResponse(Model):
 
     zone: DNSZone | None = Field(None)
     """DnsZone is a hosted authoritative zone. Vanilla records live in PowerDNS, not Ent."""
+
+
+class GetDomainAuthCodeResponse(Model):
+    """The API's v1GetDomainAuthCodeResponse object."""
+
+    auth_code: str = Field("", alias="authCode")
+    """Sensitive: show once, never log."""
+    expires_at: datetime | None = Field(None, alias="expiresAt")
 
 
 class GetDomainResponse(Model):
@@ -5628,6 +7131,25 @@ class GetProviderTicketNotificationPolicyResponse(Model):
     policy: ProviderTicketNotificationPolicy | None = Field(None)
 
 
+class GetPublicPlatformStatsResponse(Model):
+    """The API's v1GetPublicPlatformStatsResponse object."""
+
+    collected_at: datetime | None = Field(None, alias="collectedAt")
+    """When these counters were read from the database."""
+    compute_instances: PublicProductCount | None = Field(None, alias="computeInstances")
+    """One product's provisioning counters."""
+    dns_records: int = Field(0, alias="dnsRecords")
+    """Records in live zones, read from PowerDNS. SOA, apex NS and DNSSEC material are not counted."""
+    dns_records_available: bool = Field(False, alias="dnsRecordsAvailable")
+    """False when PowerDNS could not be read; dns_records is then 0."""
+    dns_zones: PublicProductCount | None = Field(None, alias="dnsZones")
+    """One product's provisioning counters."""
+    game_servers: PublicProductCount | None = Field(None, alias="gameServers")
+    """One product's provisioning counters."""
+    providers: int = Field(0)
+    """Storefronts published on the marketplace."""
+
+
 class GetPublicStorefrontResponse(Model):
     """The API's v1GetPublicStorefrontResponse object."""
 
@@ -5640,6 +7162,20 @@ class GetRefundResponse(Model):
     invoice: Invoice | None = Field(None)
     payment: Payment | None = Field(None)
     refund: Refund | None = Field(None)
+
+
+class GetRegistrarBalanceResponse(Model):
+    """The API's v1GetRegistrarBalanceResponse object."""
+
+    available: str = Field("")
+    balance: str = Field("")
+    currency: str = Field("")
+    provider: str = Field("")
+    reserved: str = Field("")
+    """Sum of active balance reservations."""
+    runway_days: int = Field(0, alias="runwayDays")
+    """Days of scheduled renewals the available balance covers."""
+    updated_at: datetime | None = Field(None, alias="updatedAt")
 
 
 class GetRoadmapFeatureRequestResponse(Model):
@@ -5713,6 +7249,12 @@ class GetTicketResponse(Model):
     ticket: Ticket | None = Field(None)
     user_details: dict[str, UserDetails] = Field(default_factory=dict, alias="userDetails")
     """Map of user ID to user details (first_name, last_name)"""
+
+
+class GetTldRequirementsResponse(Model):
+    """The API's v1GetTldRequirementsResponse object."""
+
+    requirements: ContactRequirements | None = Field(None)
 
 
 class GetUsageRecordResponse(Model):
@@ -6170,6 +7712,24 @@ class ListAgentsResponse(Model):
     total_count: int = Field(0, alias="totalCount")
 
 
+class ListAllDomainOrdersResponse(Model):
+    """The API's v1ListAllDomainOrdersResponse object."""
+
+    orders: list[AdminDomainOrder] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
+class ListAllDomainsResponse(Model):
+    """The API's v1ListAllDomainsResponse object."""
+
+    domains: list[AdminRegisteredDomain] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
 class ListAllocationsResponse(Model):
     """The API's v1ListAllocationsResponse object."""
 
@@ -6443,6 +8003,48 @@ class ListDNSZonesResponse(Model):
     page_size: int = Field(0, alias="pageSize")
     total_count: int = Field(0, alias="totalCount")
     zones: list[DNSZone] = Field(default_factory=list)
+
+
+class ListDomainContactsResponse(Model):
+    """The API's v1ListDomainContactsResponse object."""
+
+    contacts: list[DomainContact] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
+class ListDomainEventsResponse(Model):
+    """The API's v1ListDomainEventsResponse object."""
+
+    events: list[DomainEvent] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
+class ListDomainGlueRecordsResponse(Model):
+    """The API's v1ListDomainGlueRecordsResponse object."""
+
+    records: list[DomainGlueRecord] = Field(default_factory=list)
+
+
+class ListDomainInvoicesResponse(Model):
+    """The API's v1ListDomainInvoicesResponse object."""
+
+    invoices: list[DomainInvoice] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
+class ListDomainOrdersResponse(Model):
+    """The API's v1ListDomainOrdersResponse object."""
+
+    orders: list[DomainOrder] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
 
 
 class ListEffectivePermissionsResponse(Model):
@@ -6829,6 +8431,15 @@ class ListRegionsResponse(Model):
     total_count: int = Field(0, alias="totalCount")
 
 
+class ListRegisteredDomainsResponse(Model):
+    """The API's v1ListRegisteredDomainsResponse object."""
+
+    domains: list[RegisteredDomain] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
 class ListRoadmapFeatureRequestCommentsResponse(Model):
     """The API's v1ListRoadmapFeatureRequestCommentsResponse object."""
 
@@ -6944,6 +8555,24 @@ class ListTicketsResponse(Model):
     total_count: int = Field(0, alias="totalCount")
     user_details: dict[str, UserDetails] = Field(default_factory=dict, alias="userDetails")
     """Map of user ID to user details (first_name, last_name)"""
+
+
+class ListTldOfferingsResponse(Model):
+    """The API's v1ListTldOfferingsResponse object."""
+
+    offerings: list[TldOffering] = Field(default_factory=list)
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    total_count: int = Field(0, alias="totalCount")
+
+
+class ListTldPricesResponse(Model):
+    """The API's v1ListTldPricesResponse object."""
+
+    page: int = Field(0)
+    page_size: int = Field(0, alias="pageSize")
+    tlds: list[TldPrice] = Field(default_factory=list)
+    total_count: int = Field(0, alias="totalCount")
 
 
 class ListUsageRecordsResponse(Model):
@@ -8806,6 +10435,15 @@ class ProviderTicketNotificationPolicy(Model):
     notify_on_escalated: bool = Field(False, alias="notifyOnEscalated")
 
 
+class PublicProductCount(Model):
+    """One product's provisioning counters."""
+
+    last_30_days: int = Field(0, alias="last30Days")
+    """Provisioned in the last 30 days."""
+    total: int = Field(0)
+    """Provisioned since launch, including ones deleted since."""
+
+
 class PublicStorefront(Model):
     """The API's v1PublicStorefront object."""
 
@@ -8873,6 +10511,25 @@ class ReadFileResponse(Model):
     """The API's v1ReadFileResponse object."""
 
     content: Base64Bytes | None = Field(None)
+
+
+class ReauthenticateUserRequest(Model):
+    """The API's v1ReauthenticateUserRequest object."""
+
+    code: str = Field("")
+    """Current TOTP or an unused recovery code; required when 2FA is enabled."""
+    password: str = Field("")
+    """Required when the account has a local password."""
+
+
+class ReauthenticateUserResponse(Model):
+    """The API's v1ReauthenticateUserResponse object."""
+
+    expires_at: datetime | None = Field(None, alias="expiresAt")
+    method: str = Field("")
+    """What was re-checked: "password", "mfa" or "password+mfa"."""
+    reauth_token: str = Field("", alias="reauthToken")
+    """Step-up token; pass it as reauth_token to sensitive actions."""
 
 
 class RecordUsageRequest(Model):
@@ -9013,6 +10670,107 @@ class RegisterUserRequest(Model):
     """Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled)."""
 
 
+class RegisteredDomain(Model):
+    """The API's v1RegisteredDomain object."""
+
+    admin_contact: DomainContact | None = Field(None, alias="adminContact")
+    auto_renew: bool = Field(False, alias="autoRenew")
+    dns_zone_id: str = Field("", alias="dnsZoneId")
+    """NodeRings DNS zone for this domain, if any."""
+    dnssec: DomainDNSSEC | None = Field(None)
+    expires_at: datetime | None = Field(None, alias="expiresAt")
+    holds: list[DomainHold] = Field(default_factory=list)
+    id: str = Field("")
+    """Read-only: set by the API."""
+    last_synced_at: datetime | None = Field(None, alias="lastSyncedAt")
+    name: str = Field("")
+    nameservers: list[str] = Field(default_factory=list)
+    ns_mode: DomainNsMode | None = Field(None, alias="nsMode")
+    """
+    - DOMAIN_NS_MODE_NODERINGS: NodeRings DNS (cfg.PowerDNS.AssignedNameservers). -
+    DOMAIN_NS_MODE_CUSTOM: Customer nameservers.
+    """
+    operation_pending: bool = Field(False, alias="operationPending")
+    """A registrar update is in progress ("Updating at the registry…")."""
+    organization_id: str = Field("", alias="organizationId")
+    """Read-only: set by the API."""
+    privacy_allowed: bool = Field(False, alias="privacyAllowed")
+    registered_at: datetime | None = Field(None, alias="registeredAt")
+    registrant: DomainContact | None = Field(None)
+    registrant_change: RegistrantChange | None = Field(None, alias="registrantChange")
+    registrant_contact_id: str = Field("", alias="registrantContactId")
+    """
+    Registrant contact id and display name (company, else "First Last"); also set in list responses,
+    where the full contacts are not loaded.
+
+    Read-only: set by the API.
+    """
+    registrant_display_name: str = Field("", alias="registrantDisplayName")
+    """Read-only: set by the API."""
+    registrar_name: str = Field("", alias="registrarName")
+    """Sponsoring registrar shown on the domain page (RAA reseller duty)."""
+    renew_by: datetime | None = Field(None, alias="renewBy")
+    """Date the domain stops working if not renewed (registrar renewal date)."""
+    renewal: DomainRenewalInfo | None = Field(None)
+    renewal_payment_method_id: str = Field("", alias="renewalPaymentMethodId")
+    state: RegisteredDomainState | None = Field(None)
+    """Lifecycle state of a registered domain."""
+    tech_contact: DomainContact | None = Field(None, alias="techContact")
+    timestamps: Timestamps | None = Field(None)
+    tld: str = Field("")
+    transfer_in: DomainTransferIn | None = Field(None, alias="transferIn")
+    transfer_lock: bool = Field(False, alias="transferLock")
+    transfer_lock_until: datetime | None = Field(None, alias="transferLockUntil")
+    transfer_out: DomainTransferOut | None = Field(None, alias="transferOut")
+    verification: DomainVerification | None = Field(None)
+    whois_privacy: bool = Field(False, alias="whoisPrivacy")
+    whois_privacy_auto_renew: bool = Field(False, alias="whoisPrivacyAutoRenew")
+    whois_privacy_paid_until: datetime | None = Field(None, alias="whoisPrivacyPaidUntil")
+
+
+class RegisteredDomainState(OpenEnum):
+    """
+    Lifecycle state of a registered domain.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "REGISTERED_DOMAIN_STATE_UNSPECIFIED"
+    REGISTERING = "REGISTERED_DOMAIN_STATE_REGISTERING"
+    ACTIVE = "REGISTERED_DOMAIN_STATE_ACTIVE"
+    TRANSFER_IN_PENDING = "REGISTERED_DOMAIN_STATE_TRANSFER_IN_PENDING"
+    TRANSFER_OUT_PENDING = "REGISTERED_DOMAIN_STATE_TRANSFER_OUT_PENDING"
+    EXPIRING = "REGISTERED_DOMAIN_STATE_EXPIRING"
+    EXPIRED = "REGISTERED_DOMAIN_STATE_EXPIRED"
+    REDEMPTION = "REGISTERED_DOMAIN_STATE_REDEMPTION"
+    PENDING_DELETE = "REGISTERED_DOMAIN_STATE_PENDING_DELETE"
+    TRANSFERRED_OUT = "REGISTERED_DOMAIN_STATE_TRANSFERRED_OUT"
+    DELETED = "REGISTERED_DOMAIN_STATE_DELETED"
+    FAILED = "REGISTERED_DOMAIN_STATE_FAILED"
+
+
+class RegistrantChange(Model):
+    """The API's v1RegistrantChange object."""
+
+    expires_at: datetime | None = Field(None, alias="expiresAt")
+    new_contact_id: str = Field("", alias="newContactId")
+    state: RegistrantChangeState | None = Field(None)
+
+
+class RegistrantChangeState(OpenEnum):
+    """
+    The API's RegistrantChangeState enum.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "REGISTRANT_CHANGE_STATE_UNSPECIFIED"
+    PENDING = "REGISTRANT_CHANGE_STATE_PENDING"
+    APPROVED = "REGISTRANT_CHANGE_STATE_APPROVED"
+    REJECTED = "REGISTRANT_CHANGE_STATE_REJECTED"
+    EXPIRED = "REGISTRANT_CHANGE_STATE_EXPIRED"
+
+
 class ReinstallStatus(OpenEnum):
     """
     The API's ReinstallStatus enum.
@@ -9060,6 +10818,12 @@ class ReplaceRoleForUserRequest(Model):
 
     role_id: str = Field("", alias="roleId")
     user_id: str = Field("", alias="userId")
+
+
+class ResendRegistrantVerificationResponse(Model):
+    """The API's v1ResendRegistrantVerificationResponse object."""
+
+    verification: DomainVerification | None = Field(None)
 
 
 class ResendVerificationEmailRequest(Model):
@@ -9127,6 +10891,15 @@ class RetryPaymentResponse(Model):
     """Task ID for tracking async payment retry processing"""
     transaction_id: str = Field("", alias="transactionId")
     """Transaction ID from payment provider (available after task completes)"""
+
+
+class RetryRegistrarOperationRequest(Model):
+    """The API's v1RetryRegistrarOperationRequest object."""
+
+    order_item_id: str = Field("", alias="orderItemId")
+    """Exactly one of order_item_id / renewal_id."""
+    reason: str = Field("")
+    renewal_id: str = Field("", alias="renewalId")
 
 
 class RevokeCouponResponse(Model):
@@ -9307,6 +11080,33 @@ class ScanDNSZoneRecordsResponse(Model):
     records: list[DNSRecord] = Field(default_factory=list)
 
 
+class SearchDomainsRequest(Model):
+    """The API's v1SearchDomainsRequest object."""
+
+    category: TldCategory | None = Field(None)
+    """Grouping for "Show more extensions" in search and the pricing page (§8.2)."""
+    exact_only: bool = Field(False, alias="exactOnly")
+    """Check only the exact name, served from the availability cache (type-ahead)."""
+    include_suggestions: bool = Field(False, alias="includeSuggestions")
+    """Include registrar name suggestions (when the adapter supports them)."""
+    query: str = Field("")
+    """A name (evergreen-coffee.com), a label (evergreencoffee) or short keywords."""
+    tlds: list[str] = Field(default_factory=list)
+    """Restrict results to these TLDs (without leading dot). Empty = featured TLDs."""
+    turnstile_token: str = Field("", alias="turnstileToken")
+    """Turnstile token; required for anonymous callers."""
+
+
+class SearchDomainsResponse(Model):
+    """The API's v1SearchDomainsResponse object."""
+
+    normalized_label: str = Field("", alias="normalizedLabel")
+    """Label extracted from the query (LDH, lower case)."""
+    query: str = Field("")
+    results: list[DomainSearchResult] = Field(default_factory=list)
+    """Exact match first, then featured TLDs, then suggestions (max 25)."""
+
+
 class SearchMarketplaceRequest(Model):
     """Natural-language marketplace search (anonymous landing page)."""
 
@@ -9447,6 +11247,14 @@ class SetDefaultPaymentMethodResponse(Model):
     """The API's v1SetDefaultPaymentMethodResponse object."""
 
     payment_method: PaymentMethod | None = Field(None, alias="paymentMethod")
+
+
+class SetDomainPrivacyResponse(Model):
+    """The API's v1SetDomainPrivacyResponse object."""
+
+    domain: RegisteredDomain | None = Field(None)
+    order_id: str = Field("", alias="orderId")
+    """Set when enabling privacy needs payment: continue at /domains/checkout/<order_id>."""
 
 
 class SetGameNestOrderingRequest(Model):
@@ -9668,6 +11476,33 @@ class SubscribeResponse(Model):
     subscription: Subscription | None = Field(None)
 
 
+class SubscribeToBlogRequest(Model):
+    """The API's v1SubscribeToBlogRequest object."""
+
+    email: str = Field("")
+    """Address that should receive new posts."""
+    source: str = Field("")
+    """Where the form was shown, for example "blog_index" or "post:what-noderings-is"."""
+    turnstile_token: str = Field("", alias="turnstileToken")
+    """
+    Cloudflare Turnstile token from the widget. Required when the backend enables Turnstile for blog
+    sign-ups.
+    """
+    website: str = Field("")
+    """Honeypot. Real readers never see or fill this field."""
+
+
+class SubscribeToBlogResponse(Model):
+    """The API's v1SubscribeToBlogResponse object."""
+
+    message: str = Field("")
+    success: bool = Field(False)
+    """
+    Always true when the request was accepted. The same answer is returned for new, pending and
+    already confirmed addresses so the API does not reveal who is subscribed.
+    """
+
+
 class Subscription(Model):
     """The API's v1Subscription object."""
 
@@ -9765,6 +11600,22 @@ class SuccessResponse(Model):
     """The API's v1SuccessResponse object."""
 
     success: bool = Field(False)
+
+
+class SyncTldCatalogRequest(Model):
+    """The API's v1SyncTldCatalogRequest object."""
+
+    provider: str = Field("")
+    """Empty = every configured provider."""
+    reason: str = Field("")
+
+
+class SyncTldCatalogResponse(Model):
+    """The API's v1SyncTldCatalogResponse object."""
+
+    queued: bool = Field(False)
+    """The sync was queued on the registrar task queue."""
+    task_id: str = Field("", alias="taskId")
 
 
 class Ticket(Model):
@@ -9945,6 +11796,114 @@ class Timestamps(Model):
     update_time: datetime | None = Field(None, alias="updateTime")
 
 
+class TldCategory(OpenEnum):
+    """
+    Grouping for "Show more extensions" in search and the pricing page (§8.2).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "TLD_CATEGORY_UNSPECIFIED"
+    GENERIC = "TLD_CATEGORY_GENERIC"
+    COUNTRY = "TLD_CATEGORY_COUNTRY"
+    TECH = "TLD_CATEGORY_TECH"
+    BUSINESS = "TLD_CATEGORY_BUSINESS"
+    CREATIVE = "TLD_CATEGORY_CREATIVE"
+    COMMUNITY = "TLD_CATEGORY_COMMUNITY"
+    GEOGRAPHIC = "TLD_CATEGORY_GEOGRAPHIC"
+    LIFESTYLE = "TLD_CATEGORY_LIFESTYLE"
+    SHOPPING = "TLD_CATEGORY_SHOPPING"
+    OTHER = "TLD_CATEGORY_OTHER"
+
+
+class TldEligibility(OpenEnum):
+    """
+    Who may register under a TLD (§8.2).
+
+    - TLD_ELIGIBILITY_RESIDENTS_ONLY: Registrant must be in one of eligible_countries (or meet the
+    nexus rule in eligibility_note).
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "TLD_ELIGIBILITY_UNSPECIFIED"
+    ANYONE = "TLD_ELIGIBILITY_ANYONE"
+    RESIDENTS_ONLY = "TLD_ELIGIBILITY_RESIDENTS_ONLY"
+
+
+class TldOffering(Model):
+    """Catalog row with costs (ops only)."""
+
+    blocked: bool = Field(False)
+    blocked_reason: str = Field("", alias="blockedReason")
+    cost_currency: str = Field("", alias="costCurrency")
+    cost_privacy: str = Field("", alias="costPrivacy")
+    cost_register: str = Field("", alias="costRegister")
+    cost_renew: str = Field("", alias="costRenew")
+    cost_restore: str = Field("", alias="costRestore")
+    cost_transfer: str = Field("", alias="costTransfer")
+    disabled_reason: str = Field("", alias="disabledReason")
+    """
+    Why the catalog sync left or switched the TLD off (no USD price, manual docs, unrenderable
+    fields, ...).
+    """
+    enabled: bool = Field(False)
+    price: TldPrice | None = Field(None)
+    """Public price row (also the ICANN ERRP fee schedule)."""
+    price_override: dict[str, Any] = Field(default_factory=dict, alias="priceOverride")
+    provider: str = Field("")
+    synced_at: datetime | None = Field(None, alias="syncedAt")
+    tld: str = Field("")
+
+
+class TldPrice(Model):
+    """Public price row (also the ICANN ERRP fee schedule)."""
+
+    category: TldCategory | None = Field(None)
+    """Grouping for "Show more extensions" in search and the pricing page (§8.2)."""
+    currency: str = Field("")
+    display_order: int = Field(0, alias="displayOrder")
+    dnssec_allowed: bool = Field(False, alias="dnssecAllowed")
+    eligibility: TldEligibility | None = Field(None)
+    """
+    Who may register under a TLD (§8.2).
+
+    - TLD_ELIGIBILITY_RESIDENTS_ONLY: Registrant must be in one of eligible_countries (or meet the
+    nexus rule in eligibility_note).
+    """
+    eligibility_note: str = Field("", alias="eligibilityNote")
+    eligible_countries: list[str] = Field(default_factory=list, alias="eligibleCountries")
+    """ISO 3166-1 alpha-2 countries allowed when eligibility is RESIDENTS_ONLY."""
+    featured: bool = Field(False)
+    is_promotion: bool = Field(False, alias="isPromotion")
+    max_years: int = Field(0, alias="maxYears")
+    min_years: int = Field(0, alias="minYears")
+    privacy_allowed: bool = Field(False, alias="privacyAllowed")
+    privacy_price: str = Field("", alias="privacyPrice")
+    register_price: str = Field("", alias="registerPrice")
+    renew_price: str = Field("", alias="renewPrice")
+    requires_extension_data: bool = Field(False, alias="requiresExtensionData")
+    restore_price: str = Field("", alias="restorePrice")
+    risk_note: str = Field("", alias="riskNote")
+    risk_tier: TldRiskTier | None = Field(None, alias="riskTier")
+    """- TLD_RISK_TIER_HIGH: Cheap, frequently abused TLD: stricter checks at checkout."""
+    tld: str = Field("")
+    transfer_price: str = Field("", alias="transferPrice")
+    transfer_supported: bool = Field(False, alias="transferSupported")
+
+
+class TldRiskTier(OpenEnum):
+    """
+    - TLD_RISK_TIER_HIGH: Cheap, frequently abused TLD: stricter checks at checkout.
+
+    Unknown values the API adds later are kept as strings.
+    """
+
+    UNSPECIFIED = "TLD_RISK_TIER_UNSPECIFIED"
+    NORMAL = "TLD_RISK_TIER_NORMAL"
+    HIGH = "TLD_RISK_TIER_HIGH"
+
+
 class TokenRequest(Model):
     """The API's v1TokenRequest object."""
 
@@ -9974,10 +11933,58 @@ class TokenResponse(Model):
     """"Bearer" """
 
 
+class TransferCheckResult(Model):
+    """The API's v1TransferCheckResult object."""
+
+    auth_code_required: bool = Field(False, alias="authCodeRequired")
+    currency: str = Field("")
+    current_nameservers: list[str] = Field(default_factory=list, alias="currentNameservers")
+    eligibility: TldEligibility | None = Field(None)
+    """
+    Who may register under a TLD (§8.2).
+
+    - TLD_ELIGIBILITY_RESIDENTS_ONLY: Registrant must be in one of eligible_countries (or meet the
+    nexus rule in eligibility_note).
+    """
+    eligibility_note: str = Field("", alias="eligibilityNote")
+    eligible_countries: list[str] = Field(default_factory=list, alias="eligibleCountries")
+    includes_renewal_year: bool = Field(False, alias="includesRenewalYear")
+    """The transfer adds one year to the registration."""
+    name: str = Field("")
+    reason: str = Field("")
+    """Why it cannot be transferred (product copy)."""
+    transfer_price: str = Field("", alias="transferPrice")
+    transferable: bool = Field(False)
+    warnings: list[str] = Field(default_factory=list)
+    """Warnings to show (unlock at the old registrar, disable DNSSEC, 60-day rules)."""
+
+
 class UndoCancelRenewalRequest(Model):
     """The API's v1UndoCancelRenewalRequest object."""
 
     subscription_id: str = Field("", alias="subscriptionId")
+
+
+class UnsubscribeFromBlogRequest(Model):
+    """The API's v1UnsubscribeFromBlogRequest object."""
+
+    token: str = Field("")
+    """Token from the unsubscribe link in any blog email."""
+
+
+class UnsubscribeFromBlogResponse(Model):
+    """The API's v1UnsubscribeFromBlogResponse object."""
+
+    masked_email: str = Field("", alias="maskedEmail")
+    message: str = Field("")
+    status: BlogSubscriptionStatus | None = Field(None)
+    """
+    State of a blog email subscription.
+
+    - BLOG_SUBSCRIPTION_STATUS_PENDING: Waiting for the reader to click the confirmation link. -
+    BLOG_SUBSCRIPTION_STATUS_VERIFIED: Confirmed. New posts are emailed to this address. -
+    BLOG_SUBSCRIPTION_STATUS_UNSUBSCRIBED: The reader unsubscribed. Nothing is sent.
+    """
 
 
 class UpdateAgentResponse(Model):
@@ -10011,6 +12018,27 @@ class UpdateConnectTaxSettingsResponse(Model):
     """The API's v1UpdateConnectTaxSettingsResponse object."""
 
     settings: ConnectTaxSettingsDetails | None = Field(None)
+
+
+class UpdateDomainContactResponse(Model):
+    """The API's v1UpdateDomainContactResponse object."""
+
+    affected_domains: list[str] = Field(default_factory=list, alias="affectedDomains")
+    contact: DomainContact | None = Field(None)
+    registrant_change_required: bool = Field(False, alias="registrantChangeRequired")
+    """
+    Name, organization or email changed on a registrant of live domains: a change-of-registrant
+    confirmation was started for these domains.
+    """
+
+
+class UpdateDomainContactsResponse(Model):
+    """The API's v1UpdateDomainContactsResponse object."""
+
+    domain: RegisteredDomain | None = Field(None)
+    registrant_change_expires_at: datetime | None = Field(None, alias="registrantChangeExpiresAt")
+    registrant_change_pending: bool = Field(False, alias="registrantChangePending")
+    """A change of registrant was started; it waits for email approval."""
 
 
 class UpdateGroupResponse(Model):
@@ -10348,6 +12376,25 @@ class VMTemplate(Model):
     status: Protov1Status | None = Field(None)
     template_id: int = Field(0, alias="templateId")
     timestamps: Timestamps | None = Field(None)
+
+
+class ValidateDomainContactRequest(Model):
+    """The API's v1ValidateDomainContactRequest object."""
+
+    contact: DomainContactInput | None = Field(None)
+    """Writable contact fields. ASCII only in v1; the server normalizes and validates."""
+    tlds: list[str] = Field(default_factory=list)
+
+
+class ValidateDomainContactResponse(Model):
+    """The API's v1ValidateDomainContactResponse object."""
+
+    errors: list[ContactFieldError] = Field(default_factory=list)
+    normalized: DomainContactInput | None = Field(None)
+    """Writable contact fields. ASCII only in v1; the server normalizes and validates."""
+    valid: bool = Field(False)
+    warnings: list[ContactFieldError] = Field(default_factory=list)
+    """Non-blocking (e.g. role address for an individual)."""
 
 
 class ValidateNodeTopologyRequest(Model):

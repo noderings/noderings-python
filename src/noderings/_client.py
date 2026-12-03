@@ -14,7 +14,7 @@ from ._base import DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT, AsyncAPIClient, SyncAPI
 from ._errors import NotFoundError
 from ._services import _AsyncServices, _Services
 
-__all__ = ["AsyncNodeRings", "NodeRings", "WaitTimeoutError"]
+__all__ = ["DOMAIN_ORDER_FINAL_STATES", "AsyncNodeRings", "NodeRings", "WaitTimeoutError"]
 
 
 class WaitTimeoutError(TimeoutError):
@@ -27,6 +27,27 @@ class WaitTimeoutError(TimeoutError):
 
 def _status(vm: m.VirtualMachine | None) -> str:
     return str(vm.operation_status) if vm is not None and vm.operation_status is not None else "unknown"
+
+
+#: Domain order states that no longer change.
+DOMAIN_ORDER_FINAL_STATES: frozenset[str] = frozenset(
+    str(s)
+    for s in (
+        m.DomainOrderState.COMPLETED,
+        m.DomainOrderState.PARTIALLY_COMPLETED,
+        m.DomainOrderState.FAILED,
+        m.DomainOrderState.CANCELED,
+        m.DomainOrderState.EXPIRED,
+    )
+)
+
+
+def _order_final(order: m.DomainOrder) -> bool:
+    return order.state is not None and str(order.state) in DOMAIN_ORDER_FINAL_STATES
+
+
+def _order_state(order: m.DomainOrder | None) -> str:
+    return str(order.state) if order is not None and order.state is not None else "unknown"
 
 
 class NodeRings(SyncAPIClient, _Services):
@@ -136,6 +157,33 @@ class NodeRings(SyncAPIClient, _Services):
         except NotFoundError:
             return
 
+    def wait_for_domain_order(
+        self,
+        id: str,
+        until: Callable[[m.DomainOrder], bool] | None = None,
+        *,
+        interval: float = 5.0,
+        timeout: float = 900.0,
+    ) -> m.DomainOrder:
+        """Poll a domain order until ``until(order)`` is true and return it.
+
+        Without ``until``, waits until the order is final: completed, partially
+        completed, failed, canceled or expired (:data:`DOMAIN_ORDER_FINAL_STATES`).
+        Raises :class:`WaitTimeoutError` after ``timeout`` seconds (default 15
+        minutes), and :class:`NotFoundError` if the order does not exist.
+        """
+        check = until or _order_final
+        deadline = time.monotonic() + timeout
+        while True:
+            last = self.domain_order.get_domain_order(id)
+            if check(last):
+                return last
+            if time.monotonic() + interval > deadline:
+                raise WaitTimeoutError(
+                    f"waiting for domain order {id}: timed out (last state {_order_state(last)})", last
+                )
+            time.sleep(interval)
+
 
 class AsyncNodeRings(AsyncAPIClient, _AsyncServices):
     """The asyncio version of :class:`NodeRings`, with the same arguments and API areas::
@@ -215,3 +263,30 @@ class AsyncNodeRings(AsyncAPIClient, _AsyncServices):
             )
         except NotFoundError:
             return
+
+    async def wait_for_domain_order(
+        self,
+        id: str,
+        until: Callable[[m.DomainOrder], bool | Awaitable[bool]] | None = None,
+        *,
+        interval: float = 5.0,
+        timeout: float = 900.0,
+    ) -> m.DomainOrder:
+        """Poll a domain order until it is final (or ``until(order)`` is true). See :meth:`NodeRings.wait_for_domain_order`."""
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
+        while True:
+            last = await self.domain_order.get_domain_order(id)
+            if until is None:
+                done: bool | Awaitable[bool] = _order_final(last)
+            else:
+                done = until(last)
+            if not isinstance(done, bool):
+                done = await done
+            if done:
+                return last
+            if loop.time() + interval > deadline:
+                raise WaitTimeoutError(
+                    f"waiting for domain order {id}: timed out (last state {_order_state(last)})", last
+                )
+            await asyncio.sleep(interval)
