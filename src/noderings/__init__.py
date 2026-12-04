@@ -16,7 +16,7 @@ from typing import Any
 
 from . import models
 from ._base import DEFAULT_BASE_URL, NOT_GIVEN, NotGiven
-from ._client import AsyncNodeRings, NodeRings, WaitTimeoutError
+from ._client import DOMAIN_ORDER_FINAL_STATES, AsyncNodeRings, NodeRings, WaitTimeoutError
 from ._errors import (
     APIConnectionError,
     APIError,
@@ -37,6 +37,7 @@ from ._version import __version__
 __all__ = [
     "DEFAULT_BASE_URL",
     "NOT_GIVEN",
+    "DOMAIN_ORDER_FINAL_STATES",
     "APIConnectionError",
     "APIError",
     "APITimeoutError",
