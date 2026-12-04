@@ -6,13 +6,6 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Domain registration: the `domain_search`, `domain_order`, `registered_domain` and
-  `domain_contact` services (`/v1/registrar/...`), regenerated from the API description. Domain
-  orders are paid by card only; checkout needs `accept_terms_version` and `mit_consent`.
-- `wait_for_domain_order` (sync and async) waits until a domain order is final.
-
 ## [0.1.0]
 
 ### Added

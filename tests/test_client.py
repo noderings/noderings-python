@@ -321,22 +321,6 @@ def test_wait_helpers(client: NodeRings, rec: Recorder) -> None:
     client.wait_for_virtual_machine_deleted("x", interval=0)
 
 
-def test_wait_for_domain_order(client: NodeRings, rec: Recorder) -> None:
-    states = iter(["DOMAIN_ORDER_STATE_AUTHORIZED", "DOMAIN_ORDER_STATE_PROCESSING", "DOMAIN_ORDER_STATE_COMPLETED"])
-    rec.default = lambda r: httpx.Response(200, json={"id": "o", "state": next(states)})
-    order = client.wait_for_domain_order("o", interval=0)
-    assert order.state == m.DomainOrderState.COMPLETED and len(rec.requests) == 3
-    assert rec.requests[0].url.path == "/v1/registrar/orders/o"
-
-    rec.default = lambda r: httpx.Response(200, json={"id": "o", "state": "DOMAIN_ORDER_STATE_PROCESSING"})
-    order = client.wait_for_domain_order("o", lambda o: o.state == m.DomainOrderState.PROCESSING, interval=0)
-    assert order.state == m.DomainOrderState.PROCESSING
-    with pytest.raises(WaitTimeoutError) as e:
-        client.wait_for_domain_order("o", interval=0.01, timeout=0.05)
-    assert e.value.last.state == m.DomainOrderState.PROCESSING
-    assert "DOMAIN_ORDER_STATE_FAILED" in noderings.DOMAIN_ORDER_FINAL_STATES
-
-
 def test_context_manager_closes_own_client() -> None:
     with NodeRings("t") as c:
         assert not c._http.is_closed
@@ -381,17 +365,6 @@ async def test_async_wait(aclient: AsyncNodeRings, rec: Recorder) -> None:
         await aclient.wait_for_virtual_machine("x", lambda vm: False, interval=0.01, timeout=0.03)
     rec.default = lambda r: err(404, 5)
     await aclient.wait_for_virtual_machine_deleted("x", interval=0)
-    states = iter(["DOMAIN_ORDER_STATE_PROCESSING", "DOMAIN_ORDER_STATE_FAILED"])
-    rec.default = lambda r: httpx.Response(200, json={"id": "o", "state": next(states)})
-    order = await aclient.wait_for_domain_order("o", interval=0)
-    assert order.state == m.DomainOrderState.FAILED
-
-    async def never(o: m.DomainOrder) -> bool:
-        return False
-
-    rec.default = lambda r: httpx.Response(200, json={"state": "DOMAIN_ORDER_STATE_PROCESSING"})
-    with pytest.raises(WaitTimeoutError):
-        await aclient.wait_for_domain_order("o", never, interval=0.01, timeout=0.03)
     async with AsyncNodeRings("t") as c:
         pass
     assert c._http.is_closed

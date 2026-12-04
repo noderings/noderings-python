@@ -99,7 +99,7 @@ def test_covers_every_operation() -> None:
     excluded = {"WebhookService", "EnforcementService"}
     want = {oid for oid, (_, _, op) in BY_ID.items() if (op.get("tags") or [""])[0] not in excluded}
     assert {oid for _, _, oid in OPERATIONS} == want
-    assert len(OPERATIONS) == 545
+    assert len(OPERATIONS) == 485
 
 
 @pytest.mark.parametrize(("service", "method", "operation_id"), OPERATIONS, ids=[o[2] for o in OPERATIONS])
