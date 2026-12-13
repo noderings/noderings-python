@@ -172,6 +172,12 @@ and NodeRings staff-only enforcement endpoints.
 [Apache Libcloud driver](https://github.com/noderings/libcloud-noderings) ·
 [Salt extension](https://github.com/noderings/saltext-noderings)
 
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- Docs: [docs.noderings.com](https://docs.noderings.com)
+- Guide: [docs.noderings.com/docs/client-guides/sdks](https://docs.noderings.com/docs/client-guides/sdks)
+
 ## License
 
 [Apache 2.0](LICENSE)
