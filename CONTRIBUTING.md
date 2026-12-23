@@ -5,9 +5,10 @@ Thanks for helping improve noderings-python.
 1. Open an issue before large changes.
 2. Do not edit `src/noderings/models.py`, `src/noderings/_services.py` or `tests/_operations.py`
    by hand. Change the generator in `tools/generate.py` (or update `api/openapi.json`) and run
-   `uv run python tools/generate.py`. CI fails when the generated code is stale.
-3. `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy` must
-   pass. The unit tests need no token.
+   `make generate` (`uv run python tools/generate.py`). CI fails when the generated code is stale.
+3. `make check` must pass: it runs `ruff check .`, `ruff format --check .`, `mypy`, the
+   generated-code check and `pytest` through `uv run`, as CI does. `make fmt` fixes what Ruff
+   can. The unit tests need no token.
 4. For changes that affect requests, also run the live tests against your own organization:
 
    ```sh

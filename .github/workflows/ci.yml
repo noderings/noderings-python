@@ -37,9 +37,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run mypy
+      # The same target as the local gate: ruff check, ruff format --check and mypy.
+      - run: make lint
 
   generated:
     name: Generated code is up to date
@@ -50,9 +49,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
-      - run: uv run python tools/generate.py
-      - name: No changes
-        run: git diff --exit-code -- . || (echo "Run uv run python tools/generate.py and commit the result."; exit 1)
+      # Generates into build/ and compares with the committed files.
+      - run: make generated
 
   build:
     name: Build and check the package
